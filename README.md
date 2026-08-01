@@ -1,8 +1,6 @@
 # Explainable Walking Bass Generator
 
-An educational music-technology project that explores how a walking bass line
-can be generated from a chord progression using transparent probability and
-music-theory rules.
+A Python project for generating walking bass lines from chord progressions.
 
 ## Research question
 
