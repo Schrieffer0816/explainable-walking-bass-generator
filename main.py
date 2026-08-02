@@ -1,13 +1,19 @@
 """Entry point for the Explainable Walking Bass Generator."""
 
+import sys
+
 from src.explainable_bass.chords import format_progression, parse_progression
 
 
 EXAMPLE_PROGRESSION = "Dm7 | G7 | Cmaj7"
 
 
-def main() -> None:
-    progression = parse_progression(EXAMPLE_PROGRESSION)
+def main() -> int:
+    try:
+        progression = parse_progression(EXAMPLE_PROGRESSION)
+    except ValueError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
 
     print("Explainable Walking Bass Generator")
     print(f"Progression: {format_progression(progression)}")
@@ -22,6 +28,8 @@ def main() -> None:
             + " ".join(str(pitch_class) for pitch_class in chord.pitch_classes)
         )
 
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -107,6 +107,9 @@ def _spell_chord(
 def parse_chord(symbol: str) -> Chord:
     """Parse one supported chord symbol into structured pitch information."""
     normalized_symbol = symbol.strip()
+    if not normalized_symbol:
+        raise ValueError("A chord symbol cannot be empty.")
+
     match = CHORD_PATTERN.fullmatch(normalized_symbol)
     if match is None:
         raise ValueError(f"Unsupported chord symbol: {symbol!r}")
@@ -137,9 +140,16 @@ def parse_chord(symbol: str) -> Chord:
 
 def parse_progression(text: str) -> list[Chord]:
     """Parse a bar-separated progression into structured chords."""
-    symbols = [item.strip() for item in text.split("|") if item.strip()]
-    if not symbols:
+    if not text.strip():
         raise ValueError("A chord progression must contain at least one chord symbol.")
+
+    symbols = [item.strip() for item in text.split("|")]
+    for bar_number, symbol in enumerate(symbols, start=1):
+        if not symbol:
+            raise ValueError(
+                f"Chord progression contains an empty bar at position {bar_number}."
+            )
+
     return [parse_chord(symbol) for symbol in symbols]
 
 
