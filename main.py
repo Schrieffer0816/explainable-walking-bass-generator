@@ -3,6 +3,7 @@
 import sys
 
 from src.explainable_bass.chords import format_progression, parse_progression
+from src.explainable_bass.pitch import chord_pitches_in_range, midi_to_note_name
 
 
 EXAMPLE_PROGRESSION = "Dm7 | G7 | Cmaj7"
@@ -26,6 +27,11 @@ def main() -> int:
         print(
             "  pitch classes: "
             + " ".join(str(pitch_class) for pitch_class in chord.pitch_classes)
+        )
+        playable_pitches = chord_pitches_in_range(chord)
+        print(
+            "  playable bass pitches: "
+            + " ".join(midi_to_note_name(pitch) for pitch in playable_pitches)
         )
 
     return 0
