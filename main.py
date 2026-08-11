@@ -3,10 +3,12 @@
 import sys
 
 from src.explainable_bass.chords import format_progression, parse_progression
+from src.explainable_bass.generator import generate_uniform_random_bass_line
 from src.explainable_bass.pitch import chord_pitches_in_range, midi_to_note_name
 
 
 EXAMPLE_PROGRESSION = "Dm7 | G7 | Cmaj7"
+EXAMPLE_SEED = 42
 
 
 def main() -> int:
@@ -33,6 +35,16 @@ def main() -> int:
             "  playable bass pitches: "
             + " ".join(midi_to_note_name(pitch) for pitch in playable_pitches)
         )
+
+    bass_line = generate_uniform_random_bass_line(
+        progression,
+        seed=EXAMPLE_SEED,
+    )
+    print(f"\nUniform-random bass line (seed={EXAMPLE_SEED}):")
+    for bar_number, chord in enumerate(progression, start=1):
+        bar = [note for note in bass_line if note.bar_number == bar_number]
+        note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
+        print(f"  Bar {bar_number} {chord.symbol}: {note_names}")
 
     return 0
 
