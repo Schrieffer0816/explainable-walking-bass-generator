@@ -1,0 +1,86 @@
+# Local FiloBass data
+
+This project uses FiloBass v1.0.0 to study note choices in recorded jazz bass
+lines. FiloBass accompanies the ISMIR 2023 paper _FiloBass: A Dataset and
+Corpus Based Study of Jazz Basslines_ by Xavier Riley and Simon Dixon.
+
+Official links:
+
+- [FiloBass dataset on Zenodo](https://doi.org/10.5281/zenodo.10069709)
+- [FiloBass companion website](https://aim-qmul.github.io/FiloBass/)
+- [FiloBass paper](https://arxiv.org/abs/2311.02023)
+
+## Local setup
+
+Download `FiloBass_v1.0.0.zip` from the official Zenodo page and extract it to:
+
+```text
+data/
+└── raw/
+    └── FiloBass_v1.0.0/
+        └── FiloBass ISMIR Publication/
+```
+
+The inspection script expects this file:
+
+```text
+data/raw/FiloBass_v1.0.0/FiloBass ISMIR Publication/
+└── notebooks_and_scripts/note_data.csv
+```
+
+The whole `data/raw/` directory is ignored by Git. The audio, MIDI, MusicXML,
+JSON, and CSV source files must remain local and must not be committed to this
+repository.
+
+## Data used in this project
+
+The first analysis mainly uses `note_data.csv`. It contains one row for each
+note or rest, with information such as:
+
+- tune and player;
+- MIDI note number;
+- note position and duration;
+- measure number;
+- chord symbol, root, and type.
+
+MIDI and MusicXML files may be used to check a few examples, but the first
+transition model does not need to read the audio files.
+
+## Run the inspection
+
+From the project root, run:
+
+```bash
+python scripts/inspect_filobass.py
+```
+
+On a system where Python is started with `python3`, use:
+
+```bash
+python3 scripts/inspect_filobass.py
+```
+
+It reports the size of the table, counts the main chord types, finds simple
+four-beat bars, and checks the supplied `note_degree` labels against a
+semitone-based calculation.
+
+## Current selection
+
+The first version keeps bars that meet all of these conditions:
+
+- one chord in the bar;
+- chord type `m7`, `7`, or `maj7`;
+- four notes and no rests;
+- one quarter note on each of the four beats.
+
+The local v1.0.0 data produces:
+
+| Chord type | Selected bars |
+| ---------- | ------------: |
+| `m7`       |         1,613 |
+| `7`        |         1,805 |
+| `maj7`     |           949 |
+| **Total**  |     **4,367** |
+
+These selected bars will be used to build the first transition-probability
+model.

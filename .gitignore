@@ -11,5 +11,6 @@ Thumbs.db
 # Local output and private notes
 outputs/*
 !outputs/.gitkeep
+data/raw/
 student_private/
 .env
