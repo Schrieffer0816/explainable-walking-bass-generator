@@ -15,7 +15,7 @@ The dataset contains audio, MIDI, MusicXML, synchronization files, and analysis
 files. For this step I mainly used `note_data.csv` because it already lists the
 notes, their MIDI pitches, their positions, and the current chords.
 
-I wrote `scripts/inspect_filobass.py`and the script can repeat the same checks
+I wrote `scripts/inspect_filobass.py`, and the script can repeat the same checks
 whenever the local dataset is available.
 
 ## What I checked

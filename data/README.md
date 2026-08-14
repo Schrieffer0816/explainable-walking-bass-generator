@@ -64,6 +64,40 @@ It reports the size of the table, counts the main chord types, finds simple
 four-beat bars, and checks the supplied `note_degree` labels against a
 semitone-based calculation.
 
+## Extract relative note sequences
+
+After inspecting the data, run:
+
+```bash
+python scripts/extract_filobass_sequences.py
+```
+
+Or, on a system where Python is started with `python3`:
+
+```bash
+python3 scripts/extract_filobass_sequences.py
+```
+
+The script applies the same selection rules, orders the four notes by beat,
+and describes each note by its distance from the chord root. For example:
+
+```text
+Dm7: D F A C
+     root b3 5 b7
+```
+
+The twelve possible relative labels are:
+
+```text
+root, b2, 2, b3, 3, 4, b5, 5, b6, 6, b7, 7
+```
+
+Relative labels allow the project to study chords of the same type together.
+For example, a pattern learned from Dm7 can also describe the same interval
+pattern over Gm7. The script prints the number of extracted sequences and one
+example for each supported chord type. It does not copy the full dataset into
+the repository.
+
 ## Current selection
 
 The first version keeps bars that meet all of these conditions:
@@ -82,5 +116,6 @@ The local v1.0.0 data produces:
 | `maj7`     |           949 |
 | **Total**  |     **4,367** |
 
-These selected bars will be used to build the first transition-probability
-model.
+The extraction script converts all 4,367 selected bars into four-role
+sequences. These sequences will be used to build the first
+transition-probability model.
