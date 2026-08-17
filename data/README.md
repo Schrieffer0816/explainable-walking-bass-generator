@@ -119,3 +119,52 @@ The local v1.0.0 data produces:
 The extraction script converts all 4,367 selected bars into four-role
 sequences. These sequences will be used to build the first
 transition-probability model.
+
+## Build the transition matrices
+
+Run the matrix-building script from the project root:
+
+```bash
+python scripts/build_transition_matrices.py
+```
+
+Or use `python3` when that is the Python command on the system:
+
+```bash
+python3 scripts/build_transition_matrices.py
+```
+
+The script reads the extracted sequences and writes the aggregated result to:
+
+```text
+data/transition_matrices.json
+```
+
+The JSON contains separate results for `m7`, `7`, and `maj7`. For each chord
+type, it stores:
+
+- the first-beat role counts and probabilities;
+- transitions from beat 1 to 2;
+- transitions from beat 2 to 3;
+- transitions from beat 3 to 4.
+
+A transition entry looks like this:
+
+```json
+"2": {
+  "count": 454,
+  "probability": 0.380235
+}
+```
+
+In the `m7` beat-1-to-beat-2 table, this means that 454 of the 1,194 bars
+starting on `root` moved to role `2` on beat 2. The conditional probability is
+therefore about 38.0%.
+
+The JSON also records the data version, selection rules, number of sequences,
+role order, and probability definition. It contains aggregated counts rather
+than tune names or individual FiloBass bars.
+
+The current matrices only describe transitions inside one bar. They do not yet
+include transitions between bars, octave selection, probability smoothing, or
+the musical rules planned for the later rule-based version.

@@ -1,0 +1,3599 @@
+{
+  "source": "FiloBass v1.0.0",
+  "total_sequences": 4367,
+  "role_order": [
+    "root",
+    "b2",
+    "2",
+    "b3",
+    "3",
+    "4",
+    "b5",
+    "5",
+    "b6",
+    "6",
+    "b7",
+    "7"
+  ],
+  "selection": {
+    "chord_types": [
+      "m7",
+      "7",
+      "maj7"
+    ],
+    "one_chord_per_bar": true,
+    "notes_per_bar": 4,
+    "quarter_notes_only": true,
+    "one_note_on_each_beat": true,
+    "rests_allowed": false
+  },
+  "probability_definition": "observed count divided by all observations from the same current role, beat transition, and chord type",
+  "probability_precision": 6,
+  "chord_types": {
+    "m7": {
+      "sequence_count": 1613,
+      "starting_roles": {
+        "total": 1613,
+        "roles": {
+          "root": {
+            "count": 1194,
+            "probability": 0.740236
+          },
+          "b2": {
+            "count": 9,
+            "probability": 0.00558
+          },
+          "2": {
+            "count": 34,
+            "probability": 0.021079
+          },
+          "b3": {
+            "count": 88,
+            "probability": 0.054557
+          },
+          "3": {
+            "count": 7,
+            "probability": 0.00434
+          },
+          "4": {
+            "count": 52,
+            "probability": 0.032238
+          },
+          "b5": {
+            "count": 4,
+            "probability": 0.00248
+          },
+          "5": {
+            "count": 165,
+            "probability": 0.102294
+          },
+          "b6": {
+            "count": 7,
+            "probability": 0.00434
+          },
+          "6": {
+            "count": 17,
+            "probability": 0.010539
+          },
+          "b7": {
+            "count": 32,
+            "probability": 0.019839
+          },
+          "7": {
+            "count": 4,
+            "probability": 0.00248
+          }
+        }
+      },
+      "transitions": {
+        "beat_1_to_2": {
+          "root": {
+            "total": 1194,
+            "roles": {
+              "root": {
+                "count": 50,
+                "probability": 0.041876
+              },
+              "b2": {
+                "count": 29,
+                "probability": 0.024288
+              },
+              "2": {
+                "count": 454,
+                "probability": 0.380235
+              },
+              "b3": {
+                "count": 164,
+                "probability": 0.137353
+              },
+              "3": {
+                "count": 10,
+                "probability": 0.008375
+              },
+              "4": {
+                "count": 2,
+                "probability": 0.001675
+              },
+              "b5": {
+                "count": 31,
+                "probability": 0.025963
+              },
+              "5": {
+                "count": 189,
+                "probability": 0.158291
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.000838
+              },
+              "6": {
+                "count": 23,
+                "probability": 0.019263
+              },
+              "b7": {
+                "count": 176,
+                "probability": 0.147404
+              },
+              "7": {
+                "count": 65,
+                "probability": 0.054439
+              }
+            }
+          },
+          "b2": {
+            "total": 9,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "b7": {
+                "count": 3,
+                "probability": 0.333333
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.222222
+              }
+            }
+          },
+          "2": {
+            "total": 34,
+            "roles": {
+              "root": {
+                "count": 7,
+                "probability": 0.205882
+              },
+              "b2": {
+                "count": 8,
+                "probability": 0.235294
+              },
+              "b3": {
+                "count": 3,
+                "probability": 0.088235
+              },
+              "4": {
+                "count": 2,
+                "probability": 0.058824
+              },
+              "b5": {
+                "count": 4,
+                "probability": 0.117647
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.058824
+              },
+              "b6": {
+                "count": 2,
+                "probability": 0.058824
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.029412
+              },
+              "7": {
+                "count": 5,
+                "probability": 0.147059
+              }
+            }
+          },
+          "b3": {
+            "total": 88,
+            "roles": {
+              "root": {
+                "count": 18,
+                "probability": 0.204545
+              },
+              "b2": {
+                "count": 3,
+                "probability": 0.034091
+              },
+              "2": {
+                "count": 34,
+                "probability": 0.386364
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.011364
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.022727
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.011364
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.011364
+              },
+              "5": {
+                "count": 21,
+                "probability": 0.238636
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.011364
+              },
+              "b7": {
+                "count": 3,
+                "probability": 0.034091
+              },
+              "7": {
+                "count": 3,
+                "probability": 0.034091
+              }
+            }
+          },
+          "3": {
+            "total": 7,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.142857
+              },
+              "2": {
+                "count": 2,
+                "probability": 0.285714
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.142857
+              },
+              "b5": {
+                "count": 2,
+                "probability": 0.285714
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.142857
+              }
+            }
+          },
+          "4": {
+            "total": 52,
+            "roles": {
+              "root": {
+                "count": 3,
+                "probability": 0.057692
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.019231
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.019231
+              },
+              "b3": {
+                "count": 4,
+                "probability": 0.076923
+              },
+              "3": {
+                "count": 4,
+                "probability": 0.076923
+              },
+              "4": {
+                "count": 9,
+                "probability": 0.173077
+              },
+              "b5": {
+                "count": 10,
+                "probability": 0.192308
+              },
+              "5": {
+                "count": 14,
+                "probability": 0.269231
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.019231
+              },
+              "6": {
+                "count": 4,
+                "probability": 0.076923
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.019231
+              }
+            }
+          },
+          "b5": {
+            "total": 4,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "5": {
+                "count": 3,
+                "probability": 0.75
+              }
+            }
+          },
+          "5": {
+            "total": 165,
+            "roles": {
+              "root": {
+                "count": 11,
+                "probability": 0.066667
+              },
+              "b2": {
+                "count": 41,
+                "probability": 0.248485
+              },
+              "2": {
+                "count": 2,
+                "probability": 0.012121
+              },
+              "b3": {
+                "count": 37,
+                "probability": 0.224242
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.012121
+              },
+              "4": {
+                "count": 23,
+                "probability": 0.139394
+              },
+              "b5": {
+                "count": 10,
+                "probability": 0.060606
+              },
+              "5": {
+                "count": 10,
+                "probability": 0.060606
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.006061
+              },
+              "6": {
+                "count": 8,
+                "probability": 0.048485
+              },
+              "b7": {
+                "count": 5,
+                "probability": 0.030303
+              },
+              "7": {
+                "count": 15,
+                "probability": 0.090909
+              }
+            }
+          },
+          "b6": {
+            "total": 7,
+            "roles": {
+              "root": {
+                "count": 2,
+                "probability": 0.285714
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.142857
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.142857
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.142857
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.285714
+              }
+            }
+          },
+          "6": {
+            "total": 17,
+            "roles": {
+              "root": {
+                "count": 2,
+                "probability": 0.117647
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.058824
+              },
+              "5": {
+                "count": 3,
+                "probability": 0.176471
+              },
+              "b6": {
+                "count": 10,
+                "probability": 0.588235
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.058824
+              }
+            }
+          },
+          "b7": {
+            "total": 32,
+            "roles": {
+              "2": {
+                "count": 4,
+                "probability": 0.125
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.03125
+              },
+              "3": {
+                "count": 4,
+                "probability": 0.125
+              },
+              "5": {
+                "count": 6,
+                "probability": 0.1875
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.03125
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.09375
+              },
+              "7": {
+                "count": 13,
+                "probability": 0.40625
+              }
+            }
+          },
+          "7": {
+            "total": 4,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.25
+              }
+            }
+          }
+        },
+        "beat_2_to_3": {
+          "root": {
+            "total": 97,
+            "roles": {
+              "root": {
+                "count": 7,
+                "probability": 0.072165
+              },
+              "b2": {
+                "count": 2,
+                "probability": 0.020619
+              },
+              "2": {
+                "count": 7,
+                "probability": 0.072165
+              },
+              "b3": {
+                "count": 14,
+                "probability": 0.14433
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.020619
+              },
+              "4": {
+                "count": 7,
+                "probability": 0.072165
+              },
+              "5": {
+                "count": 25,
+                "probability": 0.257732
+              },
+              "6": {
+                "count": 5,
+                "probability": 0.051546
+              },
+              "b7": {
+                "count": 21,
+                "probability": 0.216495
+              },
+              "7": {
+                "count": 7,
+                "probability": 0.072165
+              }
+            }
+          },
+          "b2": {
+            "total": 84,
+            "roles": {
+              "root": {
+                "count": 52,
+                "probability": 0.619048
+              },
+              "2": {
+                "count": 27,
+                "probability": 0.321429
+              },
+              "b3": {
+                "count": 5,
+                "probability": 0.059524
+              }
+            }
+          },
+          "2": {
+            "total": 498,
+            "roles": {
+              "root": {
+                "count": 38,
+                "probability": 0.076305
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.002008
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.002008
+              },
+              "b3": {
+                "count": 420,
+                "probability": 0.843373
+              },
+              "3": {
+                "count": 5,
+                "probability": 0.01004
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.002008
+              },
+              "5": {
+                "count": 29,
+                "probability": 0.058233
+              },
+              "b7": {
+                "count": 3,
+                "probability": 0.006024
+              }
+            }
+          },
+          "b3": {
+            "total": 211,
+            "roles": {
+              "root": {
+                "count": 21,
+                "probability": 0.099526
+              },
+              "2": {
+                "count": 59,
+                "probability": 0.279621
+              },
+              "3": {
+                "count": 1,
+                "probability": 0.004739
+              },
+              "4": {
+                "count": 9,
+                "probability": 0.042654
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.004739
+              },
+              "5": {
+                "count": 106,
+                "probability": 0.50237
+              },
+              "b6": {
+                "count": 2,
+                "probability": 0.009479
+              },
+              "6": {
+                "count": 10,
+                "probability": 0.047393
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.009479
+              }
+            }
+          },
+          "3": {
+            "total": 22,
+            "roles": {
+              "2": {
+                "count": 2,
+                "probability": 0.090909
+              },
+              "b3": {
+                "count": 8,
+                "probability": 0.363636
+              },
+              "4": {
+                "count": 3,
+                "probability": 0.136364
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.045455
+              },
+              "5": {
+                "count": 7,
+                "probability": 0.318182
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.045455
+              }
+            }
+          },
+          "4": {
+            "total": 38,
+            "roles": {
+              "root": {
+                "count": 8,
+                "probability": 0.210526
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.026316
+              },
+              "b3": {
+                "count": 19,
+                "probability": 0.5
+              },
+              "3": {
+                "count": 4,
+                "probability": 0.105263
+              },
+              "4": {
+                "count": 4,
+                "probability": 0.105263
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.052632
+              }
+            }
+          },
+          "b5": {
+            "total": 59,
+            "roles": {
+              "2": {
+                "count": 1,
+                "probability": 0.016949
+              },
+              "b3": {
+                "count": 3,
+                "probability": 0.050847
+              },
+              "4": {
+                "count": 8,
+                "probability": 0.135593
+              },
+              "5": {
+                "count": 47,
+                "probability": 0.79661
+              }
+            }
+          },
+          "5": {
+            "total": 252,
+            "roles": {
+              "root": {
+                "count": 113,
+                "probability": 0.448413
+              },
+              "2": {
+                "count": 16,
+                "probability": 0.063492
+              },
+              "b3": {
+                "count": 52,
+                "probability": 0.206349
+              },
+              "3": {
+                "count": 3,
+                "probability": 0.011905
+              },
+              "4": {
+                "count": 22,
+                "probability": 0.087302
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.003968
+              },
+              "5": {
+                "count": 4,
+                "probability": 0.015873
+              },
+              "b6": {
+                "count": 6,
+                "probability": 0.02381
+              },
+              "6": {
+                "count": 18,
+                "probability": 0.071429
+              },
+              "b7": {
+                "count": 17,
+                "probability": 0.06746
+              }
+            }
+          },
+          "b6": {
+            "total": 18,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.055556
+              },
+              "5": {
+                "count": 13,
+                "probability": 0.722222
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.166667
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.055556
+              }
+            }
+          },
+          "6": {
+            "total": 39,
+            "roles": {
+              "root": {
+                "count": 3,
+                "probability": 0.076923
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.025641
+              },
+              "5": {
+                "count": 18,
+                "probability": 0.461538
+              },
+              "b7": {
+                "count": 17,
+                "probability": 0.435897
+              }
+            }
+          },
+          "b7": {
+            "total": 192,
+            "roles": {
+              "root": {
+                "count": 6,
+                "probability": 0.03125
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.005208
+              },
+              "b3": {
+                "count": 2,
+                "probability": 0.010417
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.005208
+              },
+              "5": {
+                "count": 63,
+                "probability": 0.328125
+              },
+              "b6": {
+                "count": 14,
+                "probability": 0.072917
+              },
+              "6": {
+                "count": 105,
+                "probability": 0.546875
+              }
+            }
+          },
+          "7": {
+            "total": 103,
+            "roles": {
+              "root": {
+                "count": 76,
+                "probability": 0.737864
+              },
+              "2": {
+                "count": 5,
+                "probability": 0.048544
+              },
+              "b3": {
+                "count": 2,
+                "probability": 0.019417
+              },
+              "b7": {
+                "count": 20,
+                "probability": 0.194175
+              }
+            }
+          }
+        },
+        "beat_3_to_4": {
+          "root": {
+            "total": 325,
+            "roles": {
+              "root": {
+                "count": 16,
+                "probability": 0.049231
+              },
+              "b2": {
+                "count": 8,
+                "probability": 0.024615
+              },
+              "2": {
+                "count": 40,
+                "probability": 0.123077
+              },
+              "b3": {
+                "count": 12,
+                "probability": 0.036923
+              },
+              "3": {
+                "count": 22,
+                "probability": 0.067692
+              },
+              "4": {
+                "count": 22,
+                "probability": 0.067692
+              },
+              "b5": {
+                "count": 64,
+                "probability": 0.196923
+              },
+              "5": {
+                "count": 39,
+                "probability": 0.12
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.003077
+              },
+              "6": {
+                "count": 7,
+                "probability": 0.021538
+              },
+              "b7": {
+                "count": 71,
+                "probability": 0.218462
+              },
+              "7": {
+                "count": 23,
+                "probability": 0.070769
+              }
+            }
+          },
+          "b2": {
+            "total": 3,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.333333
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.333333
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.333333
+              }
+            }
+          },
+          "2": {
+            "total": 121,
+            "roles": {
+              "root": {
+                "count": 41,
+                "probability": 0.338843
+              },
+              "b2": {
+                "count": 30,
+                "probability": 0.247934
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.008264
+              },
+              "b3": {
+                "count": 9,
+                "probability": 0.07438
+              },
+              "3": {
+                "count": 7,
+                "probability": 0.057851
+              },
+              "4": {
+                "count": 8,
+                "probability": 0.066116
+              },
+              "b5": {
+                "count": 4,
+                "probability": 0.033058
+              },
+              "5": {
+                "count": 15,
+                "probability": 0.123967
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.008264
+              },
+              "7": {
+                "count": 5,
+                "probability": 0.041322
+              }
+            }
+          },
+          "b3": {
+            "total": 525,
+            "roles": {
+              "root": {
+                "count": 66,
+                "probability": 0.125714
+              },
+              "b2": {
+                "count": 37,
+                "probability": 0.070476
+              },
+              "2": {
+                "count": 42,
+                "probability": 0.08
+              },
+              "b3": {
+                "count": 4,
+                "probability": 0.007619
+              },
+              "3": {
+                "count": 269,
+                "probability": 0.512381
+              },
+              "4": {
+                "count": 42,
+                "probability": 0.08
+              },
+              "b5": {
+                "count": 3,
+                "probability": 0.005714
+              },
+              "5": {
+                "count": 46,
+                "probability": 0.087619
+              },
+              "6": {
+                "count": 5,
+                "probability": 0.009524
+              },
+              "b7": {
+                "count": 8,
+                "probability": 0.015238
+              },
+              "7": {
+                "count": 3,
+                "probability": 0.005714
+              }
+            }
+          },
+          "3": {
+            "total": 15,
+            "roles": {
+              "root": {
+                "count": 3,
+                "probability": 0.2
+              },
+              "b3": {
+                "count": 4,
+                "probability": 0.266667
+              },
+              "4": {
+                "count": 2,
+                "probability": 0.133333
+              },
+              "5": {
+                "count": 5,
+                "probability": 0.333333
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.066667
+              }
+            }
+          },
+          "4": {
+            "total": 54,
+            "roles": {
+              "root": {
+                "count": 5,
+                "probability": 0.092593
+              },
+              "b3": {
+                "count": 11,
+                "probability": 0.203704
+              },
+              "3": {
+                "count": 6,
+                "probability": 0.111111
+              },
+              "4": {
+                "count": 6,
+                "probability": 0.111111
+              },
+              "b5": {
+                "count": 7,
+                "probability": 0.12963
+              },
+              "5": {
+                "count": 3,
+                "probability": 0.055556
+              },
+              "6": {
+                "count": 12,
+                "probability": 0.222222
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.037037
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.037037
+              }
+            }
+          },
+          "b5": {
+            "total": 4,
+            "roles": {
+              "b2": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.25
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.25
+              }
+            }
+          },
+          "5": {
+            "total": 314,
+            "roles": {
+              "root": {
+                "count": 123,
+                "probability": 0.39172
+              },
+              "b2": {
+                "count": 23,
+                "probability": 0.073248
+              },
+              "2": {
+                "count": 15,
+                "probability": 0.047771
+              },
+              "b3": {
+                "count": 15,
+                "probability": 0.047771
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.006369
+              },
+              "4": {
+                "count": 16,
+                "probability": 0.050955
+              },
+              "b5": {
+                "count": 65,
+                "probability": 0.207006
+              },
+              "5": {
+                "count": 5,
+                "probability": 0.015924
+              },
+              "b6": {
+                "count": 4,
+                "probability": 0.012739
+              },
+              "6": {
+                "count": 11,
+                "probability": 0.035032
+              },
+              "b7": {
+                "count": 28,
+                "probability": 0.089172
+              },
+              "7": {
+                "count": 7,
+                "probability": 0.022293
+              }
+            }
+          },
+          "b6": {
+            "total": 22,
+            "roles": {
+              "2": {
+                "count": 2,
+                "probability": 0.090909
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.045455
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.045455
+              },
+              "5": {
+                "count": 13,
+                "probability": 0.590909
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.045455
+              },
+              "b7": {
+                "count": 4,
+                "probability": 0.181818
+              }
+            }
+          },
+          "6": {
+            "total": 142,
+            "roles": {
+              "root": {
+                "count": 7,
+                "probability": 0.049296
+              },
+              "b2": {
+                "count": 5,
+                "probability": 0.035211
+              },
+              "2": {
+                "count": 10,
+                "probability": 0.070423
+              },
+              "b3": {
+                "count": 10,
+                "probability": 0.070423
+              },
+              "4": {
+                "count": 15,
+                "probability": 0.105634
+              },
+              "b5": {
+                "count": 3,
+                "probability": 0.021127
+              },
+              "5": {
+                "count": 36,
+                "probability": 0.253521
+              },
+              "b6": {
+                "count": 44,
+                "probability": 0.309859
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.021127
+              },
+              "b7": {
+                "count": 9,
+                "probability": 0.06338
+              }
+            }
+          },
+          "b7": {
+            "total": 81,
+            "roles": {
+              "root": {
+                "count": 7,
+                "probability": 0.08642
+              },
+              "b2": {
+                "count": 2,
+                "probability": 0.024691
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.012346
+              },
+              "3": {
+                "count": 1,
+                "probability": 0.012346
+              },
+              "4": {
+                "count": 4,
+                "probability": 0.049383
+              },
+              "b5": {
+                "count": 3,
+                "probability": 0.037037
+              },
+              "5": {
+                "count": 9,
+                "probability": 0.111111
+              },
+              "b6": {
+                "count": 10,
+                "probability": 0.123457
+              },
+              "6": {
+                "count": 13,
+                "probability": 0.160494
+              },
+              "b7": {
+                "count": 4,
+                "probability": 0.049383
+              },
+              "7": {
+                "count": 27,
+                "probability": 0.333333
+              }
+            }
+          },
+          "7": {
+            "total": 7,
+            "roles": {
+              "root": {
+                "count": 5,
+                "probability": 0.714286
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.285714
+              }
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "sequence_count": 1805,
+      "starting_roles": {
+        "total": 1805,
+        "roles": {
+          "root": {
+            "count": 1104,
+            "probability": 0.611634
+          },
+          "b2": {
+            "count": 7,
+            "probability": 0.003878
+          },
+          "2": {
+            "count": 50,
+            "probability": 0.027701
+          },
+          "b3": {
+            "count": 6,
+            "probability": 0.003324
+          },
+          "3": {
+            "count": 162,
+            "probability": 0.089751
+          },
+          "4": {
+            "count": 31,
+            "probability": 0.017175
+          },
+          "b5": {
+            "count": 10,
+            "probability": 0.00554
+          },
+          "5": {
+            "count": 339,
+            "probability": 0.187812
+          },
+          "b6": {
+            "count": 9,
+            "probability": 0.004986
+          },
+          "6": {
+            "count": 19,
+            "probability": 0.010526
+          },
+          "b7": {
+            "count": 58,
+            "probability": 0.032133
+          },
+          "7": {
+            "count": 10,
+            "probability": 0.00554
+          }
+        }
+      },
+      "transitions": {
+        "beat_1_to_2": {
+          "root": {
+            "total": 1104,
+            "roles": {
+              "root": {
+                "count": 99,
+                "probability": 0.089674
+              },
+              "b2": {
+                "count": 161,
+                "probability": 0.145833
+              },
+              "2": {
+                "count": 146,
+                "probability": 0.132246
+              },
+              "b3": {
+                "count": 2,
+                "probability": 0.001812
+              },
+              "3": {
+                "count": 272,
+                "probability": 0.246377
+              },
+              "4": {
+                "count": 13,
+                "probability": 0.011775
+              },
+              "b5": {
+                "count": 19,
+                "probability": 0.01721
+              },
+              "5": {
+                "count": 148,
+                "probability": 0.134058
+              },
+              "b6": {
+                "count": 3,
+                "probability": 0.002717
+              },
+              "6": {
+                "count": 29,
+                "probability": 0.026268
+              },
+              "b7": {
+                "count": 119,
+                "probability": 0.10779
+              },
+              "7": {
+                "count": 93,
+                "probability": 0.084239
+              }
+            }
+          },
+          "b2": {
+            "total": 7,
+            "roles": {
+              "b2": {
+                "count": 4,
+                "probability": 0.571429
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.285714
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.142857
+              }
+            }
+          },
+          "2": {
+            "total": 50,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.02
+              },
+              "b2": {
+                "count": 12,
+                "probability": 0.24
+              },
+              "3": {
+                "count": 5,
+                "probability": 0.1
+              },
+              "4": {
+                "count": 4,
+                "probability": 0.08
+              },
+              "b5": {
+                "count": 7,
+                "probability": 0.14
+              },
+              "5": {
+                "count": 6,
+                "probability": 0.12
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.02
+              },
+              "6": {
+                "count": 9,
+                "probability": 0.18
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.04
+              },
+              "7": {
+                "count": 3,
+                "probability": 0.06
+              }
+            }
+          },
+          "b3": {
+            "total": 6,
+            "roles": {
+              "2": {
+                "count": 2,
+                "probability": 0.333333
+              },
+              "3": {
+                "count": 1,
+                "probability": 0.166667
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.166667
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.166667
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.166667
+              }
+            }
+          },
+          "3": {
+            "total": 162,
+            "roles": {
+              "root": {
+                "count": 28,
+                "probability": 0.17284
+              },
+              "b2": {
+                "count": 4,
+                "probability": 0.024691
+              },
+              "2": {
+                "count": 43,
+                "probability": 0.265432
+              },
+              "b3": {
+                "count": 4,
+                "probability": 0.024691
+              },
+              "3": {
+                "count": 3,
+                "probability": 0.018519
+              },
+              "4": {
+                "count": 21,
+                "probability": 0.12963
+              },
+              "5": {
+                "count": 47,
+                "probability": 0.290123
+              },
+              "6": {
+                "count": 4,
+                "probability": 0.024691
+              },
+              "b7": {
+                "count": 4,
+                "probability": 0.024691
+              },
+              "7": {
+                "count": 4,
+                "probability": 0.024691
+              }
+            }
+          },
+          "4": {
+            "total": 31,
+            "roles": {
+              "root": {
+                "count": 2,
+                "probability": 0.064516
+              },
+              "b3": {
+                "count": 3,
+                "probability": 0.096774
+              },
+              "3": {
+                "count": 6,
+                "probability": 0.193548
+              },
+              "b5": {
+                "count": 12,
+                "probability": 0.387097
+              },
+              "5": {
+                "count": 4,
+                "probability": 0.129032
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.032258
+              },
+              "6": {
+                "count": 2,
+                "probability": 0.064516
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.032258
+              }
+            }
+          },
+          "b5": {
+            "total": 10,
+            "roles": {
+              "4": {
+                "count": 4,
+                "probability": 0.4
+              },
+              "5": {
+                "count": 5,
+                "probability": 0.5
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.1
+              }
+            }
+          },
+          "5": {
+            "total": 339,
+            "roles": {
+              "root": {
+                "count": 16,
+                "probability": 0.047198
+              },
+              "b2": {
+                "count": 48,
+                "probability": 0.141593
+              },
+              "2": {
+                "count": 26,
+                "probability": 0.076696
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.00295
+              },
+              "3": {
+                "count": 23,
+                "probability": 0.067847
+              },
+              "4": {
+                "count": 69,
+                "probability": 0.20354
+              },
+              "b5": {
+                "count": 11,
+                "probability": 0.032448
+              },
+              "5": {
+                "count": 17,
+                "probability": 0.050147
+              },
+              "b6": {
+                "count": 32,
+                "probability": 0.094395
+              },
+              "6": {
+                "count": 36,
+                "probability": 0.106195
+              },
+              "b7": {
+                "count": 7,
+                "probability": 0.020649
+              },
+              "7": {
+                "count": 53,
+                "probability": 0.156342
+              }
+            }
+          },
+          "b6": {
+            "total": 9,
+            "roles": {
+              "b2": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "3": {
+                "count": 4,
+                "probability": 0.444444
+              },
+              "5": {
+                "count": 3,
+                "probability": 0.333333
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.111111
+              }
+            }
+          },
+          "6": {
+            "total": 19,
+            "roles": {
+              "2": {
+                "count": 1,
+                "probability": 0.052632
+              },
+              "5": {
+                "count": 9,
+                "probability": 0.473684
+              },
+              "b6": {
+                "count": 6,
+                "probability": 0.315789
+              },
+              "6": {
+                "count": 2,
+                "probability": 0.105263
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.052632
+              }
+            }
+          },
+          "b7": {
+            "total": 58,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.017241
+              },
+              "2": {
+                "count": 8,
+                "probability": 0.137931
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.034483
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.017241
+              },
+              "5": {
+                "count": 4,
+                "probability": 0.068966
+              },
+              "6": {
+                "count": 22,
+                "probability": 0.37931
+              },
+              "7": {
+                "count": 20,
+                "probability": 0.344828
+              }
+            }
+          },
+          "7": {
+            "total": 10,
+            "roles": {
+              "root": {
+                "count": 9,
+                "probability": 0.9
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.1
+              }
+            }
+          }
+        },
+        "beat_2_to_3": {
+          "root": {
+            "total": 156,
+            "roles": {
+              "root": {
+                "count": 9,
+                "probability": 0.057692
+              },
+              "b2": {
+                "count": 3,
+                "probability": 0.019231
+              },
+              "2": {
+                "count": 28,
+                "probability": 0.179487
+              },
+              "3": {
+                "count": 13,
+                "probability": 0.083333
+              },
+              "4": {
+                "count": 2,
+                "probability": 0.012821
+              },
+              "b5": {
+                "count": 2,
+                "probability": 0.012821
+              },
+              "5": {
+                "count": 55,
+                "probability": 0.352564
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.00641
+              },
+              "b7": {
+                "count": 23,
+                "probability": 0.147436
+              },
+              "7": {
+                "count": 20,
+                "probability": 0.128205
+              }
+            }
+          },
+          "b2": {
+            "total": 231,
+            "roles": {
+              "root": {
+                "count": 59,
+                "probability": 0.255411
+              },
+              "2": {
+                "count": 158,
+                "probability": 0.683983
+              },
+              "3": {
+                "count": 5,
+                "probability": 0.021645
+              },
+              "b5": {
+                "count": 3,
+                "probability": 0.012987
+              },
+              "5": {
+                "count": 6,
+                "probability": 0.025974
+              }
+            }
+          },
+          "2": {
+            "total": 226,
+            "roles": {
+              "root": {
+                "count": 83,
+                "probability": 0.367257
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.004425
+              },
+              "b3": {
+                "count": 33,
+                "probability": 0.146018
+              },
+              "3": {
+                "count": 70,
+                "probability": 0.309735
+              },
+              "4": {
+                "count": 3,
+                "probability": 0.013274
+              },
+              "5": {
+                "count": 27,
+                "probability": 0.119469
+              },
+              "6": {
+                "count": 5,
+                "probability": 0.022124
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.004425
+              },
+              "7": {
+                "count": 3,
+                "probability": 0.013274
+              }
+            }
+          },
+          "b3": {
+            "total": 10,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.1
+              },
+              "2": {
+                "count": 4,
+                "probability": 0.4
+              },
+              "3": {
+                "count": 4,
+                "probability": 0.4
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.1
+              }
+            }
+          },
+          "3": {
+            "total": 316,
+            "roles": {
+              "root": {
+                "count": 28,
+                "probability": 0.088608
+              },
+              "b2": {
+                "count": 2,
+                "probability": 0.006329
+              },
+              "2": {
+                "count": 17,
+                "probability": 0.053797
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.006329
+              },
+              "4": {
+                "count": 93,
+                "probability": 0.294304
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.003165
+              },
+              "5": {
+                "count": 68,
+                "probability": 0.21519
+              },
+              "6": {
+                "count": 93,
+                "probability": 0.294304
+              },
+              "b7": {
+                "count": 11,
+                "probability": 0.03481
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.003165
+              }
+            }
+          },
+          "4": {
+            "total": 112,
+            "roles": {
+              "2": {
+                "count": 5,
+                "probability": 0.044643
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.008929
+              },
+              "3": {
+                "count": 86,
+                "probability": 0.767857
+              },
+              "b5": {
+                "count": 9,
+                "probability": 0.080357
+              },
+              "5": {
+                "count": 8,
+                "probability": 0.071429
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.026786
+              }
+            }
+          },
+          "b5": {
+            "total": 50,
+            "roles": {
+              "3": {
+                "count": 1,
+                "probability": 0.02
+              },
+              "4": {
+                "count": 9,
+                "probability": 0.18
+              },
+              "5": {
+                "count": 39,
+                "probability": 0.78
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.02
+              }
+            }
+          },
+          "5": {
+            "total": 246,
+            "roles": {
+              "root": {
+                "count": 129,
+                "probability": 0.52439
+              },
+              "b2": {
+                "count": 6,
+                "probability": 0.02439
+              },
+              "2": {
+                "count": 12,
+                "probability": 0.04878
+              },
+              "b3": {
+                "count": 3,
+                "probability": 0.012195
+              },
+              "3": {
+                "count": 36,
+                "probability": 0.146341
+              },
+              "4": {
+                "count": 2,
+                "probability": 0.00813
+              },
+              "b5": {
+                "count": 19,
+                "probability": 0.077236
+              },
+              "5": {
+                "count": 10,
+                "probability": 0.04065
+              },
+              "b6": {
+                "count": 6,
+                "probability": 0.02439
+              },
+              "6": {
+                "count": 12,
+                "probability": 0.04878
+              },
+              "b7": {
+                "count": 9,
+                "probability": 0.036585
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.00813
+              }
+            }
+          },
+          "b6": {
+            "total": 43,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.023256
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.046512
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.023256
+              },
+              "5": {
+                "count": 7,
+                "probability": 0.162791
+              },
+              "6": {
+                "count": 26,
+                "probability": 0.604651
+              },
+              "b7": {
+                "count": 6,
+                "probability": 0.139535
+              }
+            }
+          },
+          "6": {
+            "total": 105,
+            "roles": {
+              "root": {
+                "count": 2,
+                "probability": 0.019048
+              },
+              "2": {
+                "count": 7,
+                "probability": 0.066667
+              },
+              "5": {
+                "count": 40,
+                "probability": 0.380952
+              },
+              "b6": {
+                "count": 4,
+                "probability": 0.038095
+              },
+              "b7": {
+                "count": 52,
+                "probability": 0.495238
+              }
+            }
+          },
+          "b7": {
+            "total": 134,
+            "roles": {
+              "root": {
+                "count": 13,
+                "probability": 0.097015
+              },
+              "2": {
+                "count": 3,
+                "probability": 0.022388
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.007463
+              },
+              "5": {
+                "count": 26,
+                "probability": 0.19403
+              },
+              "b6": {
+                "count": 3,
+                "probability": 0.022388
+              },
+              "6": {
+                "count": 87,
+                "probability": 0.649254
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.007463
+              }
+            }
+          },
+          "7": {
+            "total": 176,
+            "roles": {
+              "root": {
+                "count": 106,
+                "probability": 0.602273
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.005682
+              },
+              "3": {
+                "count": 1,
+                "probability": 0.005682
+              },
+              "6": {
+                "count": 11,
+                "probability": 0.0625
+              },
+              "b7": {
+                "count": 57,
+                "probability": 0.323864
+              }
+            }
+          }
+        },
+        "beat_3_to_4": {
+          "root": {
+            "total": 431,
+            "roles": {
+              "root": {
+                "count": 20,
+                "probability": 0.046404
+              },
+              "b2": {
+                "count": 32,
+                "probability": 0.074246
+              },
+              "2": {
+                "count": 20,
+                "probability": 0.046404
+              },
+              "b3": {
+                "count": 3,
+                "probability": 0.006961
+              },
+              "3": {
+                "count": 104,
+                "probability": 0.241299
+              },
+              "4": {
+                "count": 15,
+                "probability": 0.034803
+              },
+              "b5": {
+                "count": 59,
+                "probability": 0.136891
+              },
+              "5": {
+                "count": 57,
+                "probability": 0.132251
+              },
+              "b6": {
+                "count": 11,
+                "probability": 0.025522
+              },
+              "6": {
+                "count": 10,
+                "probability": 0.023202
+              },
+              "b7": {
+                "count": 83,
+                "probability": 0.192575
+              },
+              "7": {
+                "count": 17,
+                "probability": 0.039443
+              }
+            }
+          },
+          "b2": {
+            "total": 11,
+            "roles": {
+              "2": {
+                "count": 1,
+                "probability": 0.090909
+              },
+              "3": {
+                "count": 7,
+                "probability": 0.636364
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.181818
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.090909
+              }
+            }
+          },
+          "2": {
+            "total": 236,
+            "roles": {
+              "root": {
+                "count": 24,
+                "probability": 0.101695
+              },
+              "b2": {
+                "count": 26,
+                "probability": 0.110169
+              },
+              "2": {
+                "count": 2,
+                "probability": 0.008475
+              },
+              "b3": {
+                "count": 20,
+                "probability": 0.084746
+              },
+              "3": {
+                "count": 99,
+                "probability": 0.419492
+              },
+              "4": {
+                "count": 5,
+                "probability": 0.021186
+              },
+              "b5": {
+                "count": 25,
+                "probability": 0.105932
+              },
+              "5": {
+                "count": 11,
+                "probability": 0.04661
+              },
+              "b6": {
+                "count": 16,
+                "probability": 0.067797
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.004237
+              },
+              "b7": {
+                "count": 3,
+                "probability": 0.012712
+              },
+              "7": {
+                "count": 4,
+                "probability": 0.016949
+              }
+            }
+          },
+          "b3": {
+            "total": 37,
+            "roles": {
+              "3": {
+                "count": 37,
+                "probability": 1.0
+              }
+            }
+          },
+          "3": {
+            "total": 220,
+            "roles": {
+              "root": {
+                "count": 86,
+                "probability": 0.390909
+              },
+              "b2": {
+                "count": 3,
+                "probability": 0.013636
+              },
+              "2": {
+                "count": 58,
+                "probability": 0.263636
+              },
+              "b3": {
+                "count": 8,
+                "probability": 0.036364
+              },
+              "3": {
+                "count": 4,
+                "probability": 0.018182
+              },
+              "4": {
+                "count": 11,
+                "probability": 0.05
+              },
+              "b5": {
+                "count": 3,
+                "probability": 0.013636
+              },
+              "5": {
+                "count": 37,
+                "probability": 0.168182
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.004545
+              },
+              "6": {
+                "count": 7,
+                "probability": 0.031818
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.009091
+              }
+            }
+          },
+          "4": {
+            "total": 110,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.009091
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.009091
+              },
+              "2": {
+                "count": 2,
+                "probability": 0.018182
+              },
+              "b3": {
+                "count": 6,
+                "probability": 0.054545
+              },
+              "3": {
+                "count": 7,
+                "probability": 0.063636
+              },
+              "b5": {
+                "count": 80,
+                "probability": 0.727273
+              },
+              "5": {
+                "count": 8,
+                "probability": 0.072727
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.027273
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.018182
+              }
+            }
+          },
+          "b5": {
+            "total": 35,
+            "roles": {
+              "root": {
+                "count": 5,
+                "probability": 0.142857
+              },
+              "3": {
+                "count": 3,
+                "probability": 0.085714
+              },
+              "4": {
+                "count": 11,
+                "probability": 0.314286
+              },
+              "b5": {
+                "count": 5,
+                "probability": 0.142857
+              },
+              "5": {
+                "count": 7,
+                "probability": 0.2
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.028571
+              },
+              "6": {
+                "count": 2,
+                "probability": 0.057143
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.028571
+              }
+            }
+          },
+          "5": {
+            "total": 286,
+            "roles": {
+              "root": {
+                "count": 78,
+                "probability": 0.272727
+              },
+              "b2": {
+                "count": 4,
+                "probability": 0.013986
+              },
+              "2": {
+                "count": 25,
+                "probability": 0.087413
+              },
+              "b3": {
+                "count": 5,
+                "probability": 0.017483
+              },
+              "3": {
+                "count": 17,
+                "probability": 0.059441
+              },
+              "4": {
+                "count": 12,
+                "probability": 0.041958
+              },
+              "b5": {
+                "count": 78,
+                "probability": 0.272727
+              },
+              "5": {
+                "count": 9,
+                "probability": 0.031469
+              },
+              "b6": {
+                "count": 5,
+                "probability": 0.017483
+              },
+              "6": {
+                "count": 14,
+                "probability": 0.048951
+              },
+              "b7": {
+                "count": 18,
+                "probability": 0.062937
+              },
+              "7": {
+                "count": 21,
+                "probability": 0.073427
+              }
+            }
+          },
+          "b6": {
+            "total": 13,
+            "roles": {
+              "5": {
+                "count": 5,
+                "probability": 0.384615
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.076923
+              },
+              "6": {
+                "count": 6,
+                "probability": 0.461538
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.076923
+              }
+            }
+          },
+          "6": {
+            "total": 240,
+            "roles": {
+              "root": {
+                "count": 7,
+                "probability": 0.029167
+              },
+              "b2": {
+                "count": 8,
+                "probability": 0.033333
+              },
+              "2": {
+                "count": 4,
+                "probability": 0.016667
+              },
+              "b3": {
+                "count": 14,
+                "probability": 0.058333
+              },
+              "3": {
+                "count": 8,
+                "probability": 0.033333
+              },
+              "b5": {
+                "count": 13,
+                "probability": 0.054167
+              },
+              "5": {
+                "count": 73,
+                "probability": 0.304167
+              },
+              "b6": {
+                "count": 81,
+                "probability": 0.3375
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.0125
+              },
+              "b7": {
+                "count": 16,
+                "probability": 0.066667
+              },
+              "7": {
+                "count": 13,
+                "probability": 0.054167
+              }
+            }
+          },
+          "b7": {
+            "total": 159,
+            "roles": {
+              "root": {
+                "count": 11,
+                "probability": 0.069182
+              },
+              "2": {
+                "count": 6,
+                "probability": 0.037736
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.006289
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.012579
+              },
+              "b5": {
+                "count": 4,
+                "probability": 0.025157
+              },
+              "5": {
+                "count": 5,
+                "probability": 0.031447
+              },
+              "b6": {
+                "count": 7,
+                "probability": 0.044025
+              },
+              "6": {
+                "count": 42,
+                "probability": 0.264151
+              },
+              "b7": {
+                "count": 20,
+                "probability": 0.125786
+              },
+              "7": {
+                "count": 61,
+                "probability": 0.383648
+              }
+            }
+          },
+          "7": {
+            "total": 27,
+            "roles": {
+              "root": {
+                "count": 4,
+                "probability": 0.148148
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.074074
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.037037
+              },
+              "b7": {
+                "count": 20,
+                "probability": 0.740741
+              }
+            }
+          }
+        }
+      }
+    },
+    "maj7": {
+      "sequence_count": 949,
+      "starting_roles": {
+        "total": 949,
+        "roles": {
+          "root": {
+            "count": 649,
+            "probability": 0.683878
+          },
+          "2": {
+            "count": 16,
+            "probability": 0.01686
+          },
+          "3": {
+            "count": 56,
+            "probability": 0.059009
+          },
+          "4": {
+            "count": 11,
+            "probability": 0.011591
+          },
+          "b5": {
+            "count": 3,
+            "probability": 0.003161
+          },
+          "5": {
+            "count": 191,
+            "probability": 0.201264
+          },
+          "b6": {
+            "count": 1,
+            "probability": 0.001054
+          },
+          "6": {
+            "count": 8,
+            "probability": 0.00843
+          },
+          "b7": {
+            "count": 3,
+            "probability": 0.003161
+          },
+          "7": {
+            "count": 11,
+            "probability": 0.011591
+          }
+        }
+      },
+      "transitions": {
+        "beat_1_to_2": {
+          "root": {
+            "total": 649,
+            "roles": {
+              "root": {
+                "count": 46,
+                "probability": 0.070878
+              },
+              "b2": {
+                "count": 32,
+                "probability": 0.049307
+              },
+              "2": {
+                "count": 77,
+                "probability": 0.118644
+              },
+              "b3": {
+                "count": 2,
+                "probability": 0.003082
+              },
+              "3": {
+                "count": 226,
+                "probability": 0.348228
+              },
+              "4": {
+                "count": 3,
+                "probability": 0.004622
+              },
+              "b5": {
+                "count": 27,
+                "probability": 0.041602
+              },
+              "5": {
+                "count": 96,
+                "probability": 0.14792
+              },
+              "b6": {
+                "count": 8,
+                "probability": 0.012327
+              },
+              "6": {
+                "count": 22,
+                "probability": 0.033898
+              },
+              "b7": {
+                "count": 10,
+                "probability": 0.015408
+              },
+              "7": {
+                "count": 100,
+                "probability": 0.154083
+              }
+            }
+          },
+          "2": {
+            "total": 16,
+            "roles": {
+              "root": {
+                "count": 4,
+                "probability": 0.25
+              },
+              "b2": {
+                "count": 4,
+                "probability": 0.25
+              },
+              "b3": {
+                "count": 2,
+                "probability": 0.125
+              },
+              "4": {
+                "count": 4,
+                "probability": 0.25
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.125
+              }
+            }
+          },
+          "3": {
+            "total": 56,
+            "roles": {
+              "root": {
+                "count": 5,
+                "probability": 0.089286
+              },
+              "2": {
+                "count": 25,
+                "probability": 0.446429
+              },
+              "4": {
+                "count": 3,
+                "probability": 0.053571
+              },
+              "5": {
+                "count": 17,
+                "probability": 0.303571
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.017857
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.017857
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.035714
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.035714
+              }
+            }
+          },
+          "4": {
+            "total": 11,
+            "roles": {
+              "2": {
+                "count": 3,
+                "probability": 0.272727
+              },
+              "3": {
+                "count": 7,
+                "probability": 0.636364
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.090909
+              }
+            }
+          },
+          "b5": {
+            "total": 3,
+            "roles": {
+              "2": {
+                "count": 2,
+                "probability": 0.666667
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.333333
+              }
+            }
+          },
+          "5": {
+            "total": 191,
+            "roles": {
+              "root": {
+                "count": 3,
+                "probability": 0.015707
+              },
+              "b2": {
+                "count": 9,
+                "probability": 0.04712
+              },
+              "2": {
+                "count": 23,
+                "probability": 0.120419
+              },
+              "b3": {
+                "count": 4,
+                "probability": 0.020942
+              },
+              "3": {
+                "count": 15,
+                "probability": 0.078534
+              },
+              "4": {
+                "count": 20,
+                "probability": 0.104712
+              },
+              "b5": {
+                "count": 9,
+                "probability": 0.04712
+              },
+              "5": {
+                "count": 12,
+                "probability": 0.062827
+              },
+              "b6": {
+                "count": 20,
+                "probability": 0.104712
+              },
+              "6": {
+                "count": 16,
+                "probability": 0.08377
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.010471
+              },
+              "7": {
+                "count": 58,
+                "probability": 0.303665
+              }
+            }
+          },
+          "b6": {
+            "total": 1,
+            "roles": {
+              "2": {
+                "count": 1,
+                "probability": 1.0
+              }
+            }
+          },
+          "6": {
+            "total": 8,
+            "roles": {
+              "b5": {
+                "count": 1,
+                "probability": 0.125
+              },
+              "5": {
+                "count": 6,
+                "probability": 0.75
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.125
+              }
+            }
+          },
+          "b7": {
+            "total": 3,
+            "roles": {
+              "7": {
+                "count": 3,
+                "probability": 1.0
+              }
+            }
+          },
+          "7": {
+            "total": 11,
+            "roles": {
+              "root": {
+                "count": 7,
+                "probability": 0.636364
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.090909
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.090909
+              },
+              "6": {
+                "count": 2,
+                "probability": 0.181818
+              }
+            }
+          }
+        },
+        "beat_2_to_3": {
+          "root": {
+            "total": 65,
+            "roles": {
+              "root": {
+                "count": 9,
+                "probability": 0.138462
+              },
+              "2": {
+                "count": 9,
+                "probability": 0.138462
+              },
+              "3": {
+                "count": 7,
+                "probability": 0.107692
+              },
+              "4": {
+                "count": 2,
+                "probability": 0.030769
+              },
+              "5": {
+                "count": 12,
+                "probability": 0.184615
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.015385
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.030769
+              },
+              "7": {
+                "count": 23,
+                "probability": 0.353846
+              }
+            }
+          },
+          "b2": {
+            "total": 45,
+            "roles": {
+              "root": {
+                "count": 13,
+                "probability": 0.288889
+              },
+              "2": {
+                "count": 31,
+                "probability": 0.688889
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.022222
+              }
+            }
+          },
+          "2": {
+            "total": 132,
+            "roles": {
+              "root": {
+                "count": 43,
+                "probability": 0.325758
+              },
+              "b2": {
+                "count": 6,
+                "probability": 0.045455
+              },
+              "b3": {
+                "count": 8,
+                "probability": 0.060606
+              },
+              "3": {
+                "count": 64,
+                "probability": 0.484848
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.007576
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.007576
+              },
+              "5": {
+                "count": 9,
+                "probability": 0.068182
+              }
+            }
+          },
+          "b3": {
+            "total": 9,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.111111
+              },
+              "3": {
+                "count": 7,
+                "probability": 0.777778
+              }
+            }
+          },
+          "3": {
+            "total": 248,
+            "roles": {
+              "root": {
+                "count": 10,
+                "probability": 0.040323
+              },
+              "2": {
+                "count": 28,
+                "probability": 0.112903
+              },
+              "3": {
+                "count": 1,
+                "probability": 0.004032
+              },
+              "4": {
+                "count": 77,
+                "probability": 0.310484
+              },
+              "b5": {
+                "count": 2,
+                "probability": 0.008065
+              },
+              "5": {
+                "count": 42,
+                "probability": 0.169355
+              },
+              "6": {
+                "count": 86,
+                "probability": 0.346774
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.008065
+              }
+            }
+          },
+          "4": {
+            "total": 30,
+            "roles": {
+              "3": {
+                "count": 26,
+                "probability": 0.866667
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.066667
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.033333
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.033333
+              }
+            }
+          },
+          "b5": {
+            "total": 38,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.026316
+              },
+              "4": {
+                "count": 1,
+                "probability": 0.026316
+              },
+              "5": {
+                "count": 36,
+                "probability": 0.947368
+              }
+            }
+          },
+          "5": {
+            "total": 134,
+            "roles": {
+              "root": {
+                "count": 32,
+                "probability": 0.238806
+              },
+              "2": {
+                "count": 13,
+                "probability": 0.097015
+              },
+              "3": {
+                "count": 39,
+                "probability": 0.291045
+              },
+              "4": {
+                "count": 4,
+                "probability": 0.029851
+              },
+              "b5": {
+                "count": 16,
+                "probability": 0.119403
+              },
+              "5": {
+                "count": 12,
+                "probability": 0.089552
+              },
+              "6": {
+                "count": 9,
+                "probability": 0.067164
+              },
+              "7": {
+                "count": 9,
+                "probability": 0.067164
+              }
+            }
+          },
+          "b6": {
+            "total": 30,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.033333
+              },
+              "3": {
+                "count": 3,
+                "probability": 0.1
+              },
+              "5": {
+                "count": 4,
+                "probability": 0.133333
+              },
+              "6": {
+                "count": 22,
+                "probability": 0.733333
+              }
+            }
+          },
+          "6": {
+            "total": 41,
+            "roles": {
+              "2": {
+                "count": 1,
+                "probability": 0.02439
+              },
+              "5": {
+                "count": 28,
+                "probability": 0.682927
+              },
+              "b7": {
+                "count": 8,
+                "probability": 0.195122
+              },
+              "7": {
+                "count": 4,
+                "probability": 0.097561
+              }
+            }
+          },
+          "b7": {
+            "total": 14,
+            "roles": {
+              "5": {
+                "count": 3,
+                "probability": 0.214286
+              },
+              "6": {
+                "count": 11,
+                "probability": 0.785714
+              }
+            }
+          },
+          "7": {
+            "total": 163,
+            "roles": {
+              "root": {
+                "count": 93,
+                "probability": 0.570552
+              },
+              "2": {
+                "count": 2,
+                "probability": 0.01227
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.01227
+              },
+              "6": {
+                "count": 65,
+                "probability": 0.398773
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.006135
+              }
+            }
+          }
+        },
+        "beat_3_to_4": {
+          "root": {
+            "total": 203,
+            "roles": {
+              "root": {
+                "count": 16,
+                "probability": 0.078818
+              },
+              "b2": {
+                "count": 10,
+                "probability": 0.049261
+              },
+              "2": {
+                "count": 19,
+                "probability": 0.093596
+              },
+              "b3": {
+                "count": 2,
+                "probability": 0.009852
+              },
+              "3": {
+                "count": 29,
+                "probability": 0.142857
+              },
+              "4": {
+                "count": 17,
+                "probability": 0.083744
+              },
+              "b5": {
+                "count": 16,
+                "probability": 0.078818
+              },
+              "5": {
+                "count": 32,
+                "probability": 0.157635
+              },
+              "6": {
+                "count": 12,
+                "probability": 0.059113
+              },
+              "b7": {
+                "count": 26,
+                "probability": 0.128079
+              },
+              "7": {
+                "count": 24,
+                "probability": 0.118227
+              }
+            }
+          },
+          "b2": {
+            "total": 6,
+            "roles": {
+              "root": {
+                "count": 2,
+                "probability": 0.333333
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.166667
+              },
+              "3": {
+                "count": 2,
+                "probability": 0.333333
+              },
+              "b5": {
+                "count": 1,
+                "probability": 0.166667
+              }
+            }
+          },
+          "2": {
+            "total": 85,
+            "roles": {
+              "root": {
+                "count": 39,
+                "probability": 0.458824
+              },
+              "b2": {
+                "count": 12,
+                "probability": 0.141176
+              },
+              "b3": {
+                "count": 3,
+                "probability": 0.035294
+              },
+              "3": {
+                "count": 12,
+                "probability": 0.141176
+              },
+              "4": {
+                "count": 9,
+                "probability": 0.105882
+              },
+              "5": {
+                "count": 6,
+                "probability": 0.070588
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.011765
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.023529
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.011765
+              }
+            }
+          },
+          "b3": {
+            "total": 8,
+            "roles": {
+              "root": {
+                "count": 2,
+                "probability": 0.25
+              },
+              "3": {
+                "count": 5,
+                "probability": 0.625
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.125
+              }
+            }
+          },
+          "3": {
+            "total": 147,
+            "roles": {
+              "root": {
+                "count": 53,
+                "probability": 0.360544
+              },
+              "b2": {
+                "count": 1,
+                "probability": 0.006803
+              },
+              "2": {
+                "count": 28,
+                "probability": 0.190476
+              },
+              "b3": {
+                "count": 14,
+                "probability": 0.095238
+              },
+              "3": {
+                "count": 1,
+                "probability": 0.006803
+              },
+              "4": {
+                "count": 11,
+                "probability": 0.07483
+              },
+              "b5": {
+                "count": 2,
+                "probability": 0.013605
+              },
+              "5": {
+                "count": 21,
+                "probability": 0.142857
+              },
+              "6": {
+                "count": 13,
+                "probability": 0.088435
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.013605
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.006803
+              }
+            }
+          },
+          "4": {
+            "total": 85,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.011765
+              },
+              "2": {
+                "count": 3,
+                "probability": 0.035294
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.011765
+              },
+              "b5": {
+                "count": 75,
+                "probability": 0.882353
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.011765
+              },
+              "6": {
+                "count": 2,
+                "probability": 0.023529
+              },
+              "7": {
+                "count": 2,
+                "probability": 0.023529
+              }
+            }
+          },
+          "b5": {
+            "total": 19,
+            "roles": {
+              "root": {
+                "count": 1,
+                "probability": 0.052632
+              },
+              "2": {
+                "count": 1,
+                "probability": 0.052632
+              },
+              "4": {
+                "count": 14,
+                "probability": 0.736842
+              },
+              "b6": {
+                "count": 1,
+                "probability": 0.052632
+              },
+              "6": {
+                "count": 2,
+                "probability": 0.105263
+              }
+            }
+          },
+          "5": {
+            "total": 151,
+            "roles": {
+              "root": {
+                "count": 46,
+                "probability": 0.304636
+              },
+              "b2": {
+                "count": 21,
+                "probability": 0.139073
+              },
+              "2": {
+                "count": 2,
+                "probability": 0.013245
+              },
+              "b3": {
+                "count": 1,
+                "probability": 0.006623
+              },
+              "3": {
+                "count": 13,
+                "probability": 0.086093
+              },
+              "4": {
+                "count": 14,
+                "probability": 0.092715
+              },
+              "b5": {
+                "count": 17,
+                "probability": 0.112583
+              },
+              "5": {
+                "count": 10,
+                "probability": 0.066225
+              },
+              "b6": {
+                "count": 2,
+                "probability": 0.013245
+              },
+              "6": {
+                "count": 3,
+                "probability": 0.019868
+              },
+              "7": {
+                "count": 22,
+                "probability": 0.145695
+              }
+            }
+          },
+          "6": {
+            "total": 195,
+            "roles": {
+              "root": {
+                "count": 16,
+                "probability": 0.082051
+              },
+              "b2": {
+                "count": 13,
+                "probability": 0.066667
+              },
+              "2": {
+                "count": 5,
+                "probability": 0.025641
+              },
+              "b3": {
+                "count": 5,
+                "probability": 0.025641
+              },
+              "3": {
+                "count": 24,
+                "probability": 0.123077
+              },
+              "b5": {
+                "count": 5,
+                "probability": 0.025641
+              },
+              "5": {
+                "count": 59,
+                "probability": 0.302564
+              },
+              "b6": {
+                "count": 43,
+                "probability": 0.220513
+              },
+              "6": {
+                "count": 1,
+                "probability": 0.005128
+              },
+              "b7": {
+                "count": 2,
+                "probability": 0.010256
+              },
+              "7": {
+                "count": 22,
+                "probability": 0.112821
+              }
+            }
+          },
+          "b7": {
+            "total": 12,
+            "roles": {
+              "3": {
+                "count": 1,
+                "probability": 0.083333
+              },
+              "5": {
+                "count": 1,
+                "probability": 0.083333
+              },
+              "b7": {
+                "count": 1,
+                "probability": 0.083333
+              },
+              "7": {
+                "count": 9,
+                "probability": 0.75
+              }
+            }
+          },
+          "7": {
+            "total": 38,
+            "roles": {
+              "root": {
+                "count": 4,
+                "probability": 0.105263
+              },
+              "2": {
+                "count": 8,
+                "probability": 0.210526
+              },
+              "3": {
+                "count": 11,
+                "probability": 0.289474
+              },
+              "5": {
+                "count": 2,
+                "probability": 0.052632
+              },
+              "6": {
+                "count": 5,
+                "probability": 0.131579
+              },
+              "b7": {
+                "count": 7,
+                "probability": 0.184211
+              },
+              "7": {
+                "count": 1,
+                "probability": 0.026316
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
