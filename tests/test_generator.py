@@ -7,6 +7,7 @@ from src.explainable_bass.chords import parse_progression
 from src.explainable_bass.generator import (
     BEATS_PER_BAR,
     QUARTER_NOTE_BEATS,
+    generate_probability_based_bass_line,
     generate_uniform_random_bass_line,
 )
 from src.explainable_bass.pitch import (
@@ -49,6 +50,14 @@ class UniformRandomGeneratorTests(unittest.TestCase):
         second = generate_uniform_random_bass_line(self.progression, seed=2026)
 
         self.assertEqual(first, second)
+
+    def test_original_seed_42_example_is_unchanged(self) -> None:
+        bass_line = generate_uniform_random_bass_line(self.progression, seed=42)
+
+        self.assertEqual(
+            [note.midi_note for note in bass_line],
+            [60, 33, 29, 41, 38, 38, 35, 31, 59, 60, 52, 31],
+        )
 
     def test_generation_does_not_change_global_random_state(self) -> None:
         random.seed(1234)
@@ -95,6 +104,41 @@ class UniformRandomGeneratorTests(unittest.TestCase):
                 parse_progression("Dm7"),
                 seed=42,
                 bass_range=single_pitch_range,
+            )
+
+
+class ProbabilityBasedGeneratorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.progression = parse_progression("Dm7 | G7 | Cmaj7")
+
+    def test_generate_four_notes_per_chord_inside_bass_range(self) -> None:
+        bass_line = generate_probability_based_bass_line(
+            self.progression,
+            seed=42,
+        )
+
+        self.assertEqual(len(bass_line), 12)
+        for bar_number in range(1, 4):
+            bar = [note for note in bass_line if note.bar_number == bar_number]
+            self.assertEqual([note.beat for note in bar], [1, 2, 3, 4])
+        self.assertTrue(
+            all(note.duration_beats == QUARTER_NOTE_BEATS for note in bass_line)
+        )
+        self.assertTrue(
+            all(28 <= note.midi_note <= 60 for note in bass_line)
+        )
+
+    def test_same_seed_reproduces_the_same_probability_line(self) -> None:
+        first = generate_probability_based_bass_line(self.progression, seed=2026)
+        second = generate_probability_based_bass_line(self.progression, seed=2026)
+
+        self.assertEqual(first, second)
+
+    def test_reject_unsupported_chord_types(self) -> None:
+        with self.assertRaisesRegex(ValueError, "does not support"):
+            generate_probability_based_bass_line(
+                parse_progression("Dm | G7"),
+                seed=42,
             )
 
 

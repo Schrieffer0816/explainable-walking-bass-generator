@@ -2,16 +2,48 @@
 
 from __future__ import annotations
 
+import json
 import random
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional, Sequence
 
 from .chords import Chord
-from .pitch import BassRange, DEFAULT_BASS_RANGE, chord_pitches_in_range
+from .pitch import (
+    BassRange,
+    DEFAULT_BASS_RANGE,
+    choose_nearest_pitch,
+    chord_pitches_in_range,
+)
 
 
 BEATS_PER_BAR = 4
 QUARTER_NOTE_BEATS = 1.0
+INITIAL_REFERENCE_MIDI = 43  # G2
+DEFAULT_TRANSITION_MATRIX_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "transition_matrices.json"
+)
+
+QUALITY_TO_MATRIX_TYPE = {
+    "minor7": "m7",
+    "dominant7": "7",
+    "major7": "maj7",
+}
+
+ROLE_INTERVALS = {
+    "root": 0,
+    "b2": 1,
+    "2": 2,
+    "b3": 3,
+    "3": 4,
+    "4": 5,
+    "b5": 6,
+    "5": 7,
+    "b6": 8,
+    "6": 9,
+    "b7": 10,
+    "7": 11,
+}
 
 
 @dataclass(frozen=True)
@@ -70,5 +102,90 @@ def generate_uniform_random_bass_line(
                     chord_symbol=chord.symbol,
                 )
             )
+
+    return generated_notes
+
+
+def _choose_role(role_entries, rng):
+    """Choose one role from count-and-probability entries."""
+    roles = list(role_entries)
+    probabilities = [role_entries[role]["probability"] for role in roles]
+    if not roles or sum(probabilities) <= 0:
+        raise ValueError("The transition matrix contains no usable role choices.")
+    return rng.choices(roles, weights=probabilities, k=1)[0]
+
+
+def generate_probability_based_bass_line(
+    chords: Sequence[Chord],
+    seed: Optional[int] = None,
+    bass_range: BassRange = DEFAULT_BASS_RANGE,
+    matrix_path: Path = DEFAULT_TRANSITION_MATRIX_PATH,
+) -> list[BassNote]:
+    """Generate a bass line from FiloBass role-transition probabilities.
+
+    Every chord occupies one 4/4 bar. The first role comes from the chord
+    type's starting distribution, and the next three roles come from the three
+    beat-specific transition tables. The first concrete pitch is placed near
+    G2; every later pitch uses the nearest in-range octave to the previous note.
+    """
+    if not chords:
+        raise ValueError("A bass line requires at least one chord.")
+
+    unsupported = [
+        chord.symbol for chord in chords if chord.quality not in QUALITY_TO_MATRIX_TYPE
+    ]
+    if unsupported:
+        raise ValueError(
+            "The probability model does not support: " + ", ".join(unsupported)
+        )
+
+    with Path(matrix_path).open(encoding="utf-8") as matrix_file:
+        matrices = json.load(matrix_file)
+
+    rng = random.Random(seed)
+    generated_notes: list[BassNote] = []
+    previous_midi = None
+
+    for bar_number, chord in enumerate(chords, start=1):
+        matrix_type = QUALITY_TO_MATRIX_TYPE[chord.quality]
+        chord_data = matrices["chord_types"][matrix_type]
+
+        current_role = _choose_role(
+            chord_data["starting_roles"]["roles"],
+            rng,
+        )
+        bar_roles = [current_role]
+
+        for beat in range(1, BEATS_PER_BAR):
+            transition_name = f"beat_{beat}_to_{beat + 1}"
+            transition = chord_data["transitions"][transition_name].get(current_role)
+            if transition is None:
+                raise ValueError(
+                    f"No {transition_name} choices for role {current_role!r} "
+                    f"in chord type {matrix_type!r}."
+                )
+            current_role = _choose_role(transition["roles"], rng)
+            bar_roles.append(current_role)
+
+        for beat, role in enumerate(bar_roles, start=1):
+            pitch_class = (chord.root_pitch_class + ROLE_INTERVALS[role]) % 12
+            reference_midi = (
+                INITIAL_REFERENCE_MIDI if previous_midi is None else previous_midi
+            )
+            midi_note = choose_nearest_pitch(
+                pitch_class,
+                reference_midi,
+                bass_range,
+            )
+            generated_notes.append(
+                BassNote(
+                    midi_note=midi_note,
+                    bar_number=bar_number,
+                    beat=beat,
+                    duration_beats=QUARTER_NOTE_BEATS,
+                    chord_symbol=chord.symbol,
+                )
+            )
+            previous_midi = midi_note
 
     return generated_notes

@@ -4,14 +4,19 @@ import sys
 from pathlib import Path
 
 from src.explainable_bass.chords import format_progression, parse_progression
-from src.explainable_bass.generator import generate_uniform_random_bass_line
+from src.explainable_bass.generator import (
+    ROLE_INTERVALS,
+    generate_probability_based_bass_line,
+    generate_uniform_random_bass_line,
+)
 from src.explainable_bass.midi_export import export_bass_line_to_midi
 from src.explainable_bass.pitch import chord_pitches_in_range, midi_to_note_name
 
 
 EXAMPLE_PROGRESSION = "Dm7 | G7 | Cmaj7"
 EXAMPLE_SEED = 42
-EXAMPLE_OUTPUT = Path("outputs") / "uniform_random_seed_42.mid"
+EXAMPLE_OUTPUT = Path("outputs") / f"uniform_random_seed_{EXAMPLE_SEED}.mid"
+PROBABILITY_OUTPUT = Path("outputs") / f"probability_based_seed_{EXAMPLE_SEED}.mid"
 
 
 def main() -> int:
@@ -51,6 +56,30 @@ def main() -> int:
 
     output_path = export_bass_line_to_midi(bass_line, EXAMPLE_OUTPUT)
     print(f"\nMIDI saved to: {output_path}")
+
+    probability_line = generate_probability_based_bass_line(
+        progression,
+        seed=EXAMPLE_SEED,
+    )
+    role_by_interval = {
+        semitones: role for role, semitones in ROLE_INTERVALS.items()
+    }
+    print(f"\nProbability-based bass line (seed={EXAMPLE_SEED}):")
+    for bar_number, chord in enumerate(progression, start=1):
+        bar = [note for note in probability_line if note.bar_number == bar_number]
+        note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
+        roles = " -> ".join(
+            role_by_interval[(note.pitch_class - chord.root_pitch_class) % 12]
+            for note in bar
+        )
+        print(f"  Bar {bar_number} {chord.symbol}: {note_names}")
+        print(f"    roles: {roles}")
+
+    probability_output_path = export_bass_line_to_midi(
+        probability_line,
+        PROBABILITY_OUTPUT,
+    )
+    print(f"\nProbability MIDI saved to: {probability_output_path}")
 
     return 0
 
