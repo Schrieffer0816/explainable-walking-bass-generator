@@ -1,0 +1,300 @@
+{
+  "progression": "Dm7 | G7 | Cmaj7",
+  "seeds": [
+    7,
+    42,
+    2026
+  ],
+  "metric_definitions": {
+    "large_jump": "an adjacent movement greater than 7 semitones",
+    "first_beat_root_rate": "bars beginning on the current chord root",
+    "chord_tone_rate": "notes belonging to the current chord"
+  },
+  "results": [
+    {
+      "seed": 7,
+      "uniform_random": {
+        "midi_notes": [
+          45,
+          36,
+          48,
+          60,
+          29,
+          31,
+          53,
+          31,
+          43,
+          55,
+          28,
+          52
+        ],
+        "note_names": [
+          "A2",
+          "C2",
+          "C3",
+          "C4",
+          "F1",
+          "G1",
+          "F3",
+          "G1",
+          "G2",
+          "G3",
+          "E1",
+          "E3"
+        ],
+        "metrics": {
+          "note_count": 12,
+          "average_abs_interval_semitones": 16.818,
+          "max_abs_interval_semitones": 31,
+          "large_jump_count": 10,
+          "large_jump_rate": 0.909,
+          "repeated_note_count": 0,
+          "repeated_note_rate": 0.0,
+          "first_beat_root_count": 0,
+          "first_beat_root_rate": 0.0,
+          "chord_tone_count": 12,
+          "chord_tone_rate": 1.0
+        }
+      },
+      "probability_based": {
+        "midi_notes": [
+          38,
+          40,
+          41,
+          38,
+          43,
+          45,
+          43,
+          49,
+          48,
+          52,
+          50,
+          48
+        ],
+        "note_names": [
+          "D2",
+          "E2",
+          "F2",
+          "D2",
+          "G2",
+          "A2",
+          "G2",
+          "C#3",
+          "C3",
+          "E3",
+          "D3",
+          "C3"
+        ],
+        "metrics": {
+          "note_count": 12,
+          "average_abs_interval_semitones": 2.727,
+          "max_abs_interval_semitones": 6,
+          "large_jump_count": 0,
+          "large_jump_rate": 0.0,
+          "repeated_note_count": 0,
+          "repeated_note_rate": 0.0,
+          "first_beat_root_count": 3,
+          "first_beat_root_rate": 1.0,
+          "chord_tone_count": 8,
+          "chord_tone_rate": 0.667
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "uniform_random": {
+        "midi_notes": [
+          60,
+          33,
+          29,
+          41,
+          38,
+          38,
+          35,
+          31,
+          59,
+          60,
+          52,
+          31
+        ],
+        "note_names": [
+          "C4",
+          "A1",
+          "F1",
+          "F2",
+          "D2",
+          "D2",
+          "B1",
+          "G1",
+          "B3",
+          "C4",
+          "E3",
+          "G1"
+        ],
+        "metrics": {
+          "note_count": 12,
+          "average_abs_interval_semitones": 10.091,
+          "max_abs_interval_semitones": 28,
+          "large_jump_count": 5,
+          "large_jump_rate": 0.455,
+          "repeated_note_count": 1,
+          "repeated_note_rate": 0.091,
+          "first_beat_root_count": 0,
+          "first_beat_root_rate": 0.0,
+          "chord_tone_count": 12,
+          "chord_tone_rate": 1.0
+        }
+      },
+      "probability_based": {
+        "midi_notes": [
+          38,
+          38,
+          41,
+          40,
+          36,
+          37,
+          38,
+          43,
+          48,
+          48,
+          50,
+          49
+        ],
+        "note_names": [
+          "D2",
+          "D2",
+          "F2",
+          "E2",
+          "C2",
+          "C#2",
+          "D2",
+          "G2",
+          "C3",
+          "C3",
+          "D3",
+          "C#3"
+        ],
+        "metrics": {
+          "note_count": 12,
+          "average_abs_interval_semitones": 2.091,
+          "max_abs_interval_semitones": 5,
+          "large_jump_count": 0,
+          "large_jump_rate": 0.0,
+          "repeated_note_count": 2,
+          "repeated_note_rate": 0.182,
+          "first_beat_root_count": 2,
+          "first_beat_root_rate": 0.667,
+          "chord_tone_count": 7,
+          "chord_tone_rate": 0.583
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "uniform_random": {
+        "midi_notes": [
+          33,
+          45,
+          53,
+          53,
+          59,
+          31,
+          38,
+          55,
+          55,
+          52,
+          47,
+          55
+        ],
+        "note_names": [
+          "A1",
+          "A2",
+          "F3",
+          "F3",
+          "B3",
+          "G1",
+          "D2",
+          "G3",
+          "G3",
+          "E3",
+          "B2",
+          "G3"
+        ],
+        "metrics": {
+          "note_count": 12,
+          "average_abs_interval_semitones": 8.545,
+          "max_abs_interval_semitones": 28,
+          "large_jump_count": 5,
+          "large_jump_rate": 0.455,
+          "repeated_note_count": 2,
+          "repeated_note_rate": 0.182,
+          "first_beat_root_count": 0,
+          "first_beat_root_rate": 0.0,
+          "chord_tone_count": 12,
+          "chord_tone_rate": 1.0
+        }
+      },
+      "probability_based": {
+        "midi_notes": [
+          38,
+          41,
+          45,
+          47,
+          43,
+          44,
+          45,
+          47,
+          43,
+          44,
+          45,
+          44
+        ],
+        "note_names": [
+          "D2",
+          "F2",
+          "A2",
+          "B2",
+          "G2",
+          "G#2",
+          "A2",
+          "B2",
+          "G2",
+          "G#2",
+          "A2",
+          "G#2"
+        ],
+        "metrics": {
+          "note_count": 12,
+          "average_abs_interval_semitones": 2.182,
+          "max_abs_interval_semitones": 4,
+          "large_jump_count": 0,
+          "large_jump_rate": 0.0,
+          "repeated_note_count": 0,
+          "repeated_note_rate": 0.0,
+          "first_beat_root_count": 2,
+          "first_beat_root_rate": 0.667,
+          "chord_tone_count": 6,
+          "chord_tone_rate": 0.5
+        }
+      }
+    }
+  ],
+  "average_metrics": {
+    "uniform_random": {
+      "average_abs_interval_semitones": 11.818,
+      "max_abs_interval_semitones": 29.0,
+      "large_jump_rate": 0.606,
+      "repeated_note_rate": 0.091,
+      "first_beat_root_rate": 0.0,
+      "chord_tone_rate": 1.0
+    },
+    "probability_based": {
+      "average_abs_interval_semitones": 2.333,
+      "max_abs_interval_semitones": 5.0,
+      "large_jump_rate": 0.0,
+      "repeated_note_rate": 0.061,
+      "first_beat_root_rate": 0.778,
+      "chord_tone_rate": 0.583
+    }
+  }
+}
