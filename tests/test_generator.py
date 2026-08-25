@@ -8,6 +8,7 @@ from src.explainable_bass.generator import (
     BEATS_PER_BAR,
     QUARTER_NOTE_BEATS,
     generate_probability_based_bass_line,
+    generate_approach_and_resolution_bass_line,
     generate_rule_scored_bass_line,
     generate_uniform_random_bass_line,
 )
@@ -157,6 +158,25 @@ class ProbabilityBasedGeneratorTests(unittest.TestCase):
         self.assertEqual(len(first_trace), len(first_notes))
         self.assertEqual(first_trace, second_trace)
         self.assertTrue(all(decision.candidates for decision in first_trace))
+
+    def test_v21_trace_marks_approach_and_final_context(self) -> None:
+        notes, trace = generate_approach_and_resolution_bass_line(
+            self.progression,
+            seed=42,
+        )
+
+        self.assertEqual(len(notes), 12)
+        self.assertEqual(trace[3].next_root_pitch_class, 7)  # Dm7 -> G7
+        self.assertTrue(any(
+            candidate.approach_multiplier > 1.0
+            for candidate in trace[3].role_candidates
+        ))
+        self.assertTrue(trace[-1].is_final_note)
+        self.assertTrue(any(
+            candidate.ending_multiplier > 1.0
+            for candidate in trace[-1].role_candidates
+        ))
+        self.assertTrue(all(decision.octave_candidates for decision in trace))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ from pathlib import Path
 from src.explainable_bass.chords import format_progression, parse_progression
 from src.explainable_bass.generator import (
     ROLE_INTERVALS,
+    generate_approach_and_resolution_bass_line,
     generate_probability_based_bass_line,
     generate_rule_scored_bass_line,
     generate_uniform_random_bass_line,
@@ -21,6 +22,10 @@ EXAMPLE_OUTPUT = Path("outputs") / f"uniform_random_seed_{EXAMPLE_SEED}.mid"
 PROBABILITY_OUTPUT = Path("outputs") / f"probability_based_seed_{EXAMPLE_SEED}.mid"
 RULE_SCORED_OUTPUT = Path("outputs") / f"rule_scored_seed_{EXAMPLE_SEED}.mid"
 RULE_TRACE_OUTPUT = Path("outputs") / f"rule_scored_seed_{EXAMPLE_SEED}_trace.json"
+APPROACH_OUTPUT = Path("outputs") / f"rule_scored_approach_seed_{EXAMPLE_SEED}.mid"
+APPROACH_TRACE_OUTPUT = (
+    Path("outputs") / f"rule_scored_approach_seed_{EXAMPLE_SEED}_trace.json"
+)
 
 
 def main() -> int:
@@ -104,6 +109,29 @@ def main() -> int:
     trace_output_path = save_generation_trace(decisions, RULE_TRACE_OUTPUT)
     print(f"\nRule-scored MIDI saved to: {rule_scored_output_path}")
     print(f"Decision trace saved to: {trace_output_path}")
+
+    approach_line, approach_decisions = generate_approach_and_resolution_bass_line(
+        progression,
+        seed=EXAMPLE_SEED,
+    )
+    print(f"\nRule-scored bass line (V2.1, seed={EXAMPLE_SEED}):")
+    for bar_number, chord in enumerate(progression, start=1):
+        bar = [note for note in approach_line if note.bar_number == bar_number]
+        note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
+        bar_roles = " -> ".join(
+            decision.selected_role for decision in approach_decisions
+            if decision.bar_number == bar_number
+        )
+        print(f"  Bar {bar_number} {chord.symbol}: {note_names}")
+        print(f"    roles: {bar_roles}")
+
+    approach_output_path = export_bass_line_to_midi(approach_line, APPROACH_OUTPUT)
+    approach_trace_path = save_generation_trace(
+        approach_decisions,
+        APPROACH_TRACE_OUTPUT,
+    )
+    print(f"\nV2.1 MIDI saved to: {approach_output_path}")
+    print(f"V2.1 decision trace saved to: {approach_trace_path}")
 
     return 0
 

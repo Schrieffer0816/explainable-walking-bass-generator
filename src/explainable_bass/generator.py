@@ -15,7 +15,14 @@ from .pitch import (
     choose_nearest_pitch,
     chord_pitches_in_range,
 )
-from .rules import GenerationDecision, ROLE_INTERVALS, score_role_candidates
+from .rules import (
+    GenerationDecision,
+    ROLE_INTERVALS,
+    TwoStageGenerationDecision,
+    score_octave_candidates,
+    score_role_candidates,
+    score_roles,
+)
 
 
 BEATS_PER_BAR = 4
@@ -108,6 +115,127 @@ def generate_rule_scored_bass_line(
     then multiplied by beat, register, interval, and repeat preferences. The
     final selection still uses weighted random sampling.
     """
+    return _generate_scored_bass_line(
+        chords,
+        seed=seed,
+        bass_range=bass_range,
+        matrix_path=matrix_path,
+        use_cross_bar_rules=False,
+    )
+
+
+def generate_approach_and_resolution_bass_line(
+    chords: Sequence[Chord],
+    seed: Optional[int] = None,
+    bass_range: BassRange = DEFAULT_BASS_RANGE,
+    matrix_path: Path = DEFAULT_TRANSITION_MATRIX_PATH,
+) -> tuple[list[BassNote], list[TwoStageGenerationDecision]]:
+    """Generate V2.1 notes with cross-bar approach and final-note preferences.
+
+    The first layer scores FiloBass roles with V2's beat, approach, and ending
+    rules. The second layer samples only the chosen role's octaves using an
+    exponential distance preference, register preference, and repeat penalty.
+    """
+    if not chords:
+        raise ValueError("A bass line requires at least one chord.")
+    unsupported = [
+        chord.symbol for chord in chords if chord.quality not in QUALITY_TO_MATRIX_TYPE
+    ]
+    if unsupported:
+        raise ValueError("The probability model does not support: " + ", ".join(unsupported))
+
+    with Path(matrix_path).open(encoding="utf-8") as matrix_file:
+        matrices = json.load(matrix_file)
+
+    rng = random.Random(seed)
+    generated_notes: list[BassNote] = []
+    decisions: list[TwoStageGenerationDecision] = []
+    previous_midi: Optional[int] = None
+
+    for bar_number, chord in enumerate(chords, start=1):
+        matrix_type = QUALITY_TO_MATRIX_TYPE[chord.quality]
+        chord_data = matrices["chord_types"][matrix_type]
+        current_role: Optional[str] = None
+
+        for beat in range(1, BEATS_PER_BAR + 1):
+            if beat == 1:
+                role_entries = chord_data["starting_roles"]["roles"]
+            else:
+                transition_name = f"beat_{beat - 1}_to_{beat}"
+                transition = chord_data["transitions"][transition_name].get(current_role)
+                if transition is None:
+                    raise ValueError(
+                        f"No {transition_name} choices for role {current_role!r} "
+                        f"in chord type {matrix_type!r}."
+                    )
+                role_entries = transition["roles"]
+
+            next_root_pitch_class = (
+                chords[bar_number].root_pitch_class
+                if beat == BEATS_PER_BAR and bar_number < len(chords)
+                else None
+            )
+            is_final_note = bar_number == len(chords) and beat == BEATS_PER_BAR
+            role_candidates = score_roles(
+                _role_probabilities(role_entries),
+                root_pitch_class=chord.root_pitch_class,
+                beat=beat,
+                next_root_pitch_class=next_root_pitch_class,
+                is_final_note=is_final_note,
+            )
+            selected_role = rng.choices(
+                role_candidates,
+                weights=[candidate.final_weight for candidate in role_candidates],
+                k=1,
+            )[0]
+            octave_reference_midi = (
+                INITIAL_REFERENCE_MIDI if previous_midi is None else previous_midi
+            )
+            octave_candidates = score_octave_candidates(
+                selected_role.pitch_class,
+                reference_midi=octave_reference_midi,
+                previous_midi=previous_midi,
+                bass_range=bass_range,
+            )
+            selected_octave = rng.choices(
+                octave_candidates,
+                weights=[candidate.final_weight for candidate in octave_candidates],
+                k=1,
+            )[0]
+            current_role = selected_role.role
+            generated_notes.append(BassNote(
+                midi_note=selected_octave.midi_note,
+                bar_number=bar_number,
+                beat=beat,
+                duration_beats=QUARTER_NOTE_BEATS,
+                chord_symbol=chord.symbol,
+            ))
+            decisions.append(TwoStageGenerationDecision(
+                bar_number=bar_number,
+                beat=beat,
+                chord_symbol=chord.symbol,
+                previous_midi=previous_midi,
+                octave_reference_midi=octave_reference_midi,
+                next_root_pitch_class=next_root_pitch_class,
+                is_final_note=is_final_note,
+                selected_role=selected_role.role,
+                selected_midi=selected_octave.midi_note,
+                role_candidates=role_candidates,
+                octave_candidates=octave_candidates,
+            ))
+            previous_midi = selected_octave.midi_note
+
+    return generated_notes, decisions
+
+
+def _generate_scored_bass_line(
+    chords: Sequence[Chord],
+    seed: Optional[int],
+    bass_range: BassRange,
+    matrix_path: Path,
+    use_cross_bar_rules: bool,
+) -> tuple[list[BassNote], list[GenerationDecision]]:
+    """Implement shared V2/V2.1 sampling while preserving each version's rules."""
     if not chords:
         raise ValueError("A bass line requires at least one chord.")
     unsupported = [
@@ -148,6 +276,18 @@ def generate_rule_scored_bass_line(
                 beat=beat,
                 previous_midi=previous_midi,
                 bass_range=bass_range,
+                next_root_pitch_class=(
+                    chords[bar_number].root_pitch_class
+                    if use_cross_bar_rules
+                    and beat == BEATS_PER_BAR
+                    and bar_number < len(chords)
+                    else None
+                ),
+                is_final_note=(
+                    use_cross_bar_rules
+                    and bar_number == len(chords)
+                    and beat == BEATS_PER_BAR
+                ),
             )
             selected = rng.choices(
                 candidates,
@@ -167,6 +307,18 @@ def generate_rule_scored_bass_line(
                 beat=beat,
                 chord_symbol=chord.symbol,
                 previous_midi=previous_midi,
+                next_root_pitch_class=(
+                    chords[bar_number].root_pitch_class
+                    if use_cross_bar_rules
+                    and beat == BEATS_PER_BAR
+                    and bar_number < len(chords)
+                    else None
+                ),
+                is_final_note=(
+                    use_cross_bar_rules
+                    and bar_number == len(chords)
+                    and beat == BEATS_PER_BAR
+                ),
                 selected_role=selected.role,
                 selected_midi=selected.midi_note,
                 candidates=candidates,
