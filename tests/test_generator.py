@@ -8,6 +8,7 @@ from src.explainable_bass.generator import (
     BEATS_PER_BAR,
     QUARTER_NOTE_BEATS,
     generate_probability_based_bass_line,
+    generate_rule_scored_bass_line,
     generate_uniform_random_bass_line,
 )
 from src.explainable_bass.pitch import (
@@ -140,6 +141,22 @@ class ProbabilityBasedGeneratorTests(unittest.TestCase):
                 parse_progression("Dm | G7"),
                 seed=42,
             )
+
+    def test_rule_scored_generator_returns_reproducible_notes_and_trace(self) -> None:
+        first_notes, first_trace = generate_rule_scored_bass_line(
+            self.progression,
+            seed=42,
+        )
+        second_notes, second_trace = generate_rule_scored_bass_line(
+            self.progression,
+            seed=42,
+        )
+
+        self.assertEqual(first_notes, second_notes)
+        self.assertEqual(len(first_notes), len(self.progression) * BEATS_PER_BAR)
+        self.assertEqual(len(first_trace), len(first_notes))
+        self.assertEqual(first_trace, second_trace)
+        self.assertTrue(all(decision.candidates for decision in first_trace))
 
 
 if __name__ == "__main__":

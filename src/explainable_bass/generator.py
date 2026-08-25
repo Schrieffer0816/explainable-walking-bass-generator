@@ -15,6 +15,7 @@ from .pitch import (
     choose_nearest_pitch,
     chord_pitches_in_range,
 )
+from .rules import GenerationDecision, ROLE_INTERVALS, score_role_candidates
 
 
 BEATS_PER_BAR = 4
@@ -29,22 +30,6 @@ QUALITY_TO_MATRIX_TYPE = {
     "dominant7": "7",
     "major7": "maj7",
 }
-
-ROLE_INTERVALS = {
-    "root": 0,
-    "b2": 1,
-    "2": 2,
-    "b3": 3,
-    "3": 4,
-    "4": 5,
-    "b5": 6,
-    "5": 7,
-    "b6": 8,
-    "6": 9,
-    "b7": 10,
-    "7": 11,
-}
-
 
 @dataclass(frozen=True)
 class BassNote:
@@ -104,6 +89,91 @@ def generate_uniform_random_bass_line(
             )
 
     return generated_notes
+
+
+def _role_probabilities(role_entries) -> dict[str, float]:
+    """Extract probability values from a transition-matrix entry."""
+    return {role: entry["probability"] for role, entry in role_entries.items()}
+
+
+def generate_rule_scored_bass_line(
+    chords: Sequence[Chord],
+    seed: Optional[int] = None,
+    bass_range: BassRange = DEFAULT_BASS_RANGE,
+    matrix_path: Path = DEFAULT_TRANSITION_MATRIX_PATH,
+) -> tuple[list[BassNote], list[GenerationDecision]]:
+    """Generate V2 notes from FiloBass probabilities plus soft musical rules.
+
+    Each concrete MIDI candidate starts with a FiloBass role probability and is
+    then multiplied by beat, register, interval, and repeat preferences. The
+    final selection still uses weighted random sampling.
+    """
+    if not chords:
+        raise ValueError("A bass line requires at least one chord.")
+    unsupported = [
+        chord.symbol for chord in chords if chord.quality not in QUALITY_TO_MATRIX_TYPE
+    ]
+    if unsupported:
+        raise ValueError("The probability model does not support: " + ", ".join(unsupported))
+
+    with Path(matrix_path).open(encoding="utf-8") as matrix_file:
+        matrices = json.load(matrix_file)
+
+    rng = random.Random(seed)
+    generated_notes: list[BassNote] = []
+    decisions: list[GenerationDecision] = []
+    previous_midi: Optional[int] = None
+
+    for bar_number, chord in enumerate(chords, start=1):
+        matrix_type = QUALITY_TO_MATRIX_TYPE[chord.quality]
+        chord_data = matrices["chord_types"][matrix_type]
+        current_role: Optional[str] = None
+
+        for beat in range(1, BEATS_PER_BAR + 1):
+            if beat == 1:
+                role_entries = chord_data["starting_roles"]["roles"]
+            else:
+                transition_name = f"beat_{beat - 1}_to_{beat}"
+                transition = chord_data["transitions"][transition_name].get(current_role)
+                if transition is None:
+                    raise ValueError(
+                        f"No {transition_name} choices for role {current_role!r} "
+                        f"in chord type {matrix_type!r}."
+                    )
+                role_entries = transition["roles"]
+
+            candidates = score_role_candidates(
+                _role_probabilities(role_entries),
+                root_pitch_class=chord.root_pitch_class,
+                beat=beat,
+                previous_midi=previous_midi,
+                bass_range=bass_range,
+            )
+            selected = rng.choices(
+                candidates,
+                weights=[candidate.final_weight for candidate in candidates],
+                k=1,
+            )[0]
+            current_role = selected.role
+            generated_notes.append(BassNote(
+                midi_note=selected.midi_note,
+                bar_number=bar_number,
+                beat=beat,
+                duration_beats=QUARTER_NOTE_BEATS,
+                chord_symbol=chord.symbol,
+            ))
+            decisions.append(GenerationDecision(
+                bar_number=bar_number,
+                beat=beat,
+                chord_symbol=chord.symbol,
+                previous_midi=previous_midi,
+                selected_role=selected.role,
+                selected_midi=selected.midi_note,
+                candidates=candidates,
+            ))
+            previous_midi = selected.midi_note
+
+    return generated_notes, decisions
 
 
 def _choose_role(role_entries, rng):
