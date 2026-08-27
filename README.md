@@ -1,77 +1,141 @@
 # Explainable Walking Bass Generator
 
-A Python project for generating walking bass lines from chord progressions.
+A small Python music-technology project that generates four-quarter-note
+walking bass lines from a chord progression. Its purpose is not to imitate a
+full jazz performer. Instead, it compares increasingly informed, reproducible
+generation methods and makes each decision inspectable.
 
 ## Research question
 
-How much can a simple probabilistic generator improve when it is guided by
-explicit harmonic, rhythmic, range, and voice-leading constraints?
+How does a simple probabilistic walking-bass generator change when harmonic
+context, strong beats, voice leading, and transparent musical rules are added?
 
-## First milestone
+## What the project supports
 
-Read a short ii-V-I chord progression, generate one bass note per beat, and
-export a Standard MIDI File that can be auditioned in a DAW.
+- One chord per 4/4 bar; one quarter-note bass note per beat.
+- Chord symbols: major, minor, dominant seventh, minor seventh, and major
+  seventh. The probability-driven versions currently support `m7`, `7`, and
+  `maj7`.
+- Standard MIDI export using the General MIDI Acoustic Bass program.
+- Reproducible output controlled by a random seed.
+- Per-beat JSON traces for V2.0 and V2.1.
 
-## Current generators
+This first version does not yet support inversions, ninth chords, altered
+chords, variable rhythms, or multiple chords in one bar.
 
-The project currently keeps two generation methods so their results can be
-compared.
+## Generator versions
 
-### Uniform-random baseline
+| Version | Method | Purpose |
+|---|---|---|
+| V0 | Uniform random chord-tone selection | Baseline: harmonically valid notes can still sound disconnected. |
+| V1 | FiloBass role-transition probabilities, then nearest-octave placement | Learns relative note-role tendencies while keeping pitch movement smooth. |
+| V2.0 | One weighted pool of concrete role-and-octave candidates | Tests explicit beat, register, repetition, and interval preferences. |
+| V2.1 | Rule-scored role selection, then distance-weighted octave selection | Retains V2 rules while restoring smooth, stochastic octave placement. |
 
-The baseline chooses every note uniformly from the current chord tones inside
-the configured bass range. It guarantees that each note belongs to the chord,
-but it does not control octave jumps or emphasize the root on beat 1.
+V2.1 also adds a soft chromatic-approach preference on non-final beat 4s and
+a soft ending preference for the final chord root or fifth. The JSON trace
+shows the candidate weights; a preference is not a hard compositional rule.
 
-### Probability-based generator
+## Installation
 
-The second generator uses role-transition probabilities calculated from 4,367
-selected FiloBass bars. It chooses roles such as `root`, `b3`, and `5`, then
-places the first pitch near G2 and each later pitch near the preceding note.
-
-This version currently supports:
-
-```text
-m7, 7, maj7
-```
-
-It only models transitions inside one bar. Rules for bar-to-bar targets,
-strong beats, repeated notes, and endings are planned for a later version.
-
-## Run the example
-
-Create and activate a virtual environment, install the dependency, and run:
+Use Python 3.10 or later. Create a virtual environment if desired, then install
+the project dependency:
 
 ```bash
 python -m pip install -r requirements.txt
-python main.py
 ```
 
-On a system where Python is started with `python3`, use:
+On systems that use `python3`:
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 main.py
 ```
 
-The example uses `Dm7 | G7 | Cmaj7` and writes two local MIDI files:
+## Run the demo
+
+Run the built-in ii-V-I example with seed 42:
+
+```bash
+python main.py
+```
+
+Provide a progression directly:
+
+```bash
+python main.py --progression "Dm7 | G7 | Cmaj7" --seed 7
+```
+
+Or read a UTF-8 text file containing exactly one non-empty progression line:
+
+```bash
+python main.py --input examples/ii_v_i.txt --seed 2026
+```
+
+Use `python3` in place of `python` when appropriate. Run `python main.py
+--help` to see all options.
+
+Each run writes six local files under `outputs/`:
 
 ```text
-outputs/uniform_random_seed_42.mid
-outputs/probability_based_seed_42.mid
+uniform_random_seed_<seed>.mid
+probability_based_seed_<seed>.mid
+rule_scored_seed_<seed>.mid
+rule_scored_seed_<seed>_trace.json
+rule_scored_approach_seed_<seed>.mid
+rule_scored_approach_seed_<seed>_trace.json
 ```
 
-Change `EXAMPLE_SEED` in `main.py` to reproduce another pair. The seed number
-is added to both output filenames automatically. Files under `outputs/` are
-ignored by Git.
+`outputs/` is intentionally ignored by Git because it contains locally
+generated results.
+
+## Compare the versions
+
+Run the fixed comparison experiment:
+
+```bash
+python scripts/compare_all_versions.py
+```
+
+It uses `Dm7 | G7 | Cmaj7` and seeds `7`, `42`, and `2026`, printing a compact
+table and rewriting [examples/v0_to_v21_comparison.json](examples/v0_to_v21_comparison.json).
+The report keeps complete note sequences and uses average movement, large-jump
+rate, repeated-note rate, and first-beat-root rate as small diagnostic metrics.
+
+In the current three-seed comparison, V2.0 exposes a failure mode of one-pool
+sampling: it increases octave jumps. V2.1 addresses that failure by separating
+role selection from octave placement. This is a diagnostic result, not a claim
+that a small sample fully measures musical quality.
+
+## FiloBass data method
+
+V1 uses chord-relative role-transition probabilities calculated from 4,367
+selected one-chord-per-bar FiloBass examples. A note is represented relative to
+the current root, such as `root`, `b3`, `5`, or `b7`; the resulting patterns
+can therefore be reused across chord roots.
+
+The raw FiloBass files are local research inputs only and are excluded from
+this repository. The repository keeps the data-processing scripts and the
+derived transition matrix used by the generator.
 
 ## Project structure
 
 ```text
-data/       Small, documented source examples and chord progressions
-devlog/     Weekly development notes, tests, and reflections
-examples/   Input and output examples for demonstrations
-outputs/    Locally generated MIDI files (not committed)
-src/        Generator, music-theory, MIDI, and evaluation code
-tests/      Automated tests for musical rules and code behavior
+data/       Derived transition matrix; raw source data is ignored
+devlog/     Dated development notes and iteration records
+examples/   Small input examples and reproducible comparison output
+outputs/    Locally generated MIDI and JSON traces, ignored by Git
+scripts/    Data preparation and comparison utilities
+src/        Chord parsing, generation, rules, MIDI export, and evaluation
+tests/      Automated tests
 ```
+
+## Verification
+
+Run all tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The project is intentionally limited in scope so the transition probabilities,
+musical constraints, outputs, and known limitations remain inspectable.

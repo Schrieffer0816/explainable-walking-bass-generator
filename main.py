@@ -1,7 +1,9 @@
 """Entry point for the Explainable Walking Bass Generator."""
 
+import argparse
 import sys
 from pathlib import Path
+from typing import Sequence
 
 from src.explainable_bass.chords import format_progression, parse_progression
 from src.explainable_bass.generator import (
@@ -18,25 +20,83 @@ from src.explainable_bass.rules import save_generation_trace
 
 EXAMPLE_PROGRESSION = "Dm7 | G7 | Cmaj7"
 EXAMPLE_SEED = 42
-EXAMPLE_OUTPUT = Path("outputs") / f"uniform_random_seed_{EXAMPLE_SEED}.mid"
-PROBABILITY_OUTPUT = Path("outputs") / f"probability_based_seed_{EXAMPLE_SEED}.mid"
-RULE_SCORED_OUTPUT = Path("outputs") / f"rule_scored_seed_{EXAMPLE_SEED}.mid"
-RULE_TRACE_OUTPUT = Path("outputs") / f"rule_scored_seed_{EXAMPLE_SEED}_trace.json"
-APPROACH_OUTPUT = Path("outputs") / f"rule_scored_approach_seed_{EXAMPLE_SEED}.mid"
-APPROACH_TRACE_OUTPUT = (
-    Path("outputs") / f"rule_scored_approach_seed_{EXAMPLE_SEED}_trace.json"
-)
 
 
-def main() -> int:
+def build_argument_parser() -> argparse.ArgumentParser:
+    """Build the small command-line interface for the demonstration."""
+    parser = argparse.ArgumentParser(
+        description="Generate and compare walking bass lines from a chord progression."
+    )
+    source_group = parser.add_mutually_exclusive_group()
+    source_group.add_argument(
+        "--progression",
+        help='Bar-separated chords, for example "Dm7 | G7 | Cmaj7".',
+    )
+    source_group.add_argument(
+        "--input",
+        type=Path,
+        help="Path to a UTF-8 text file containing one chord progression.",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=EXAMPLE_SEED,
+        help=f"Random seed for reproducible output (default: {EXAMPLE_SEED}).",
+    )
+    return parser
+
+
+def load_progression_text(arguments: argparse.Namespace) -> str:
+    """Load a direct progression, a one-line UTF-8 file, or the default demo."""
+    if arguments.progression is not None:
+        return arguments.progression
+    if arguments.input is None:
+        return EXAMPLE_PROGRESSION
+
     try:
-        progression = parse_progression(EXAMPLE_PROGRESSION)
+        lines = arguments.input.read_text(encoding="utf-8").splitlines()
+    except OSError as error:
+        raise ValueError(f"Could not read input file {arguments.input}: {error}") from error
+
+    non_empty_lines = [line.strip() for line in lines if line.strip()]
+    if not non_empty_lines:
+        raise ValueError("Input file must contain one chord progression.")
+    if len(non_empty_lines) != 1:
+        raise ValueError("Input file must contain exactly one non-empty line.")
+    return non_empty_lines[0]
+
+
+def output_paths(seed: int) -> dict[str, Path]:
+    """Return distinct local output paths for a reproducible seed."""
+    output_directory = Path("outputs")
+    return {
+        "v0": output_directory / f"uniform_random_seed_{seed}.mid",
+        "v1": output_directory / f"probability_based_seed_{seed}.mid",
+        "v20": output_directory / f"rule_scored_seed_{seed}.mid",
+        "v20_trace": output_directory / f"rule_scored_seed_{seed}_trace.json",
+        "v21": output_directory / f"rule_scored_approach_seed_{seed}.mid",
+        "v21_trace": output_directory / f"rule_scored_approach_seed_{seed}_trace.json",
+    }
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run every generator version for one supplied or default progression."""
+    # Tests and imported callers receive the default demo rather than the
+    # surrounding process arguments. The executable entry point passes
+    # ``sys.argv[1:]`` explicitly below.
+    arguments = build_argument_parser().parse_args([] if argv is None else argv)
+    try:
+        progression = parse_progression(load_progression_text(arguments))
     except ValueError as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
+    seed = arguments.seed
+    paths = output_paths(seed)
+
     print("Explainable Walking Bass Generator")
     print(f"Progression: {format_progression(progression)}")
+    print(f"Seed: {seed}")
 
     for bar_number, chord in enumerate(progression, start=1):
         print(f"\nBar {bar_number}: {chord.symbol}")
@@ -55,25 +115,25 @@ def main() -> int:
 
     bass_line = generate_uniform_random_bass_line(
         progression,
-        seed=EXAMPLE_SEED,
+        seed=seed,
     )
-    print(f"\nUniform-random bass line (seed={EXAMPLE_SEED}):")
+    print(f"\nUniform-random bass line (V0, seed={seed}):")
     for bar_number, chord in enumerate(progression, start=1):
         bar = [note for note in bass_line if note.bar_number == bar_number]
         note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
         print(f"  Bar {bar_number} {chord.symbol}: {note_names}")
 
-    output_path = export_bass_line_to_midi(bass_line, EXAMPLE_OUTPUT)
+    output_path = export_bass_line_to_midi(bass_line, paths["v0"])
     print(f"\nMIDI saved to: {output_path}")
 
     probability_line = generate_probability_based_bass_line(
         progression,
-        seed=EXAMPLE_SEED,
+        seed=seed,
     )
     role_by_interval = {
         semitones: role for role, semitones in ROLE_INTERVALS.items()
     }
-    print(f"\nProbability-based bass line (seed={EXAMPLE_SEED}):")
+    print(f"\nProbability-based bass line (V1, seed={seed}):")
     for bar_number, chord in enumerate(progression, start=1):
         bar = [note for note in probability_line if note.bar_number == bar_number]
         note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
@@ -86,15 +146,15 @@ def main() -> int:
 
     probability_output_path = export_bass_line_to_midi(
         probability_line,
-        PROBABILITY_OUTPUT,
+        paths["v1"],
     )
     print(f"\nProbability MIDI saved to: {probability_output_path}")
 
     rule_scored_line, decisions = generate_rule_scored_bass_line(
         progression,
-        seed=EXAMPLE_SEED,
+        seed=seed,
     )
-    print(f"\nRule-scored bass line (V2, seed={EXAMPLE_SEED}):")
+    print(f"\nRule-scored bass line (V2.0, seed={seed}):")
     for bar_number, chord in enumerate(progression, start=1):
         bar = [note for note in rule_scored_line if note.bar_number == bar_number]
         note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
@@ -105,16 +165,16 @@ def main() -> int:
         print(f"  Bar {bar_number} {chord.symbol}: {note_names}")
         print(f"    roles: {bar_roles}")
 
-    rule_scored_output_path = export_bass_line_to_midi(rule_scored_line, RULE_SCORED_OUTPUT)
-    trace_output_path = save_generation_trace(decisions, RULE_TRACE_OUTPUT)
+    rule_scored_output_path = export_bass_line_to_midi(rule_scored_line, paths["v20"])
+    trace_output_path = save_generation_trace(decisions, paths["v20_trace"])
     print(f"\nRule-scored MIDI saved to: {rule_scored_output_path}")
     print(f"Decision trace saved to: {trace_output_path}")
 
     approach_line, approach_decisions = generate_approach_and_resolution_bass_line(
         progression,
-        seed=EXAMPLE_SEED,
+        seed=seed,
     )
-    print(f"\nRule-scored bass line (V2.1, seed={EXAMPLE_SEED}):")
+    print(f"\nRule-scored bass line (V2.1, seed={seed}):")
     for bar_number, chord in enumerate(progression, start=1):
         bar = [note for note in approach_line if note.bar_number == bar_number]
         note_names = " ".join(midi_to_note_name(note.midi_note) for note in bar)
@@ -125,10 +185,10 @@ def main() -> int:
         print(f"  Bar {bar_number} {chord.symbol}: {note_names}")
         print(f"    roles: {bar_roles}")
 
-    approach_output_path = export_bass_line_to_midi(approach_line, APPROACH_OUTPUT)
+    approach_output_path = export_bass_line_to_midi(approach_line, paths["v21"])
     approach_trace_path = save_generation_trace(
         approach_decisions,
-        APPROACH_TRACE_OUTPUT,
+        paths["v21_trace"],
     )
     print(f"\nV2.1 MIDI saved to: {approach_output_path}")
     print(f"V2.1 decision trace saved to: {approach_trace_path}")
@@ -137,4 +197,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))
