@@ -24,7 +24,7 @@ from src.explainable_bass.pitch import midi_to_note_name
 
 EXAMPLE_PROGRESSION = "Dm7 | G7 | Cmaj7"
 SEEDS = (7, 42, 2026)
-OUTPUT_PATH = PROJECT_ROOT / "examples" / "v0_to_v21_comparison.json"
+OUTPUT_PATH = PROJECT_ROOT / "examples" / "comparisons" / "v0_to_v21_comparison.json"
 
 GENERATORS = (
     ("v0_uniform_random", "V0 uniform", generate_uniform_random_bass_line),

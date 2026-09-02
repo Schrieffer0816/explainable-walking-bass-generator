@@ -99,7 +99,7 @@ python scripts/compare_all_versions.py
 ```
 
 It uses `Dm7 | G7 | Cmaj7` and seeds `7`, `42`, and `2026`, printing a compact
-table and rewriting [examples/v0_to_v21_comparison.json](examples/v0_to_v21_comparison.json).
+table and rewriting [examples/comparisons/v0_to_v21_comparison.json](examples/comparisons/v0_to_v21_comparison.json).
 The report keeps complete note sequences and uses average movement, large-jump
 rate, repeated-note rate, and first-beat-root rate as small diagnostic metrics.
 

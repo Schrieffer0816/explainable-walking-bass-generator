@@ -25,7 +25,7 @@ this first comparison. It is not a universal music-theory rule.
 
 ## Results
 
-The generated JSON report is stored in `examples/v0_v1_comparison.json`.
+The generated JSON report is stored in `examples/comparisons/v0_v1_comparison.json`.
 
 | Metric | V0 uniform | V1 probability |
 | ------ | ---------: | -------------: |

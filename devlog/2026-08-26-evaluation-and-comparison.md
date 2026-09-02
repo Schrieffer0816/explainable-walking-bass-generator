@@ -20,7 +20,7 @@ percentage calculated from only two bar boundaries and one final note.
 ## Reproducible report
 
 `scripts/compare_all_versions.py` writes
-`examples/v0_to_v21_comparison.json`. It keeps complete note sequences and
+`examples/comparisons/v0_to_v21_comparison.json`. It keeps complete note sequences and
 per-seed metrics, plus averages for seeds 7, 42, and 2026. This is intentionally
 a small diagnostic sample, not a claim of statistical evaluation on a large
 test corpus.
