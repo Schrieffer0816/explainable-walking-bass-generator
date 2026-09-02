@@ -61,11 +61,15 @@ class MainInputTests(unittest.TestCase):
                     ["--progression", "Dm7", "--input", "examples/ii_v_i.txt"]
                 )
 
-    def test_output_paths_include_selected_seed(self) -> None:
-        paths = app.output_paths(2026)
+    def test_output_paths_include_timestamp_seed_and_version_names(self) -> None:
+        paths = app.output_paths(2026, run_timestamp="20260901_143000")
 
-        self.assertEqual(paths["v0"].name, "uniform_random_seed_2026.mid")
-        self.assertEqual(paths["v21_trace"].name, "rule_scored_approach_seed_2026_trace.json")
+        self.assertEqual(paths["v0"].parent.name, "20260901_143000_seed_2026")
+        self.assertEqual(paths["v0"].name, "v0_uniform_random.mid")
+        self.assertEqual(
+            paths["v21_trace"].name,
+            "v2_1_approach_and_resolution_trace.json",
+        )
 
 
 if __name__ == "__main__":

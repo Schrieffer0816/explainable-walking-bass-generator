@@ -74,15 +74,17 @@ python main.py --input examples/ii_v_i.txt --seed 2026
 Use `python3` in place of `python` when appropriate. Run `python main.py
 --help` to see all options.
 
-Each run writes six local files under `outputs/`:
+Each run creates a separate timestamp-and-seed directory under `outputs/` and
+writes six local files inside it:
 
 ```text
-uniform_random_seed_<seed>.mid
-probability_based_seed_<seed>.mid
-rule_scored_seed_<seed>.mid
-rule_scored_seed_<seed>_trace.json
-rule_scored_approach_seed_<seed>.mid
-rule_scored_approach_seed_<seed>_trace.json
+outputs/<YYYYMMDD_HHMMSS>_seed_<seed>/
+├── v0_uniform_random.mid
+├── v1_probability_based.mid
+├── v2_0_rule_scored.mid
+├── v2_0_rule_scored_trace.json
+├── v2_1_approach_and_resolution.mid
+└── v2_1_approach_and_resolution_trace.json
 ```
 
 `outputs/` is intentionally ignored by Git because it contains locally

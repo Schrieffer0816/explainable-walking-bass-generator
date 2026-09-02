@@ -1,6 +1,7 @@
 """Entry point for the Explainable Walking Bass Generator."""
 
 import argparse
+from datetime import datetime
 import sys
 from pathlib import Path
 from typing import Sequence
@@ -66,17 +67,39 @@ def load_progression_text(arguments: argparse.Namespace) -> str:
     return non_empty_lines[0]
 
 
-def output_paths(seed: int) -> dict[str, Path]:
-    """Return distinct local output paths for a reproducible seed."""
-    output_directory = Path("outputs")
+def output_paths(
+    seed: int,
+    run_timestamp: str | None = None,
+) -> dict[str, Path]:
+    """Return paths inside one timestamped output directory for a run."""
+    timestamp = run_timestamp or datetime.now().strftime("%Y%m%d_%H%M%S")
+    output_directory = Path("outputs") / f"{timestamp}_seed_{seed}"
     return {
-        "v0": output_directory / f"uniform_random_seed_{seed}.mid",
-        "v1": output_directory / f"probability_based_seed_{seed}.mid",
-        "v20": output_directory / f"rule_scored_seed_{seed}.mid",
-        "v20_trace": output_directory / f"rule_scored_seed_{seed}_trace.json",
-        "v21": output_directory / f"rule_scored_approach_seed_{seed}.mid",
-        "v21_trace": output_directory / f"rule_scored_approach_seed_{seed}_trace.json",
+        "v0": output_directory / "v0_uniform_random.mid",
+        "v1": output_directory / "v1_probability_based.mid",
+        "v20": output_directory / "v2_0_rule_scored.mid",
+        "v20_trace": output_directory / "v2_0_rule_scored_trace.json",
+        "v21": output_directory / "v2_1_approach_and_resolution.mid",
+        "v21_trace": output_directory / "v2_1_approach_and_resolution_trace.json",
     }
+
+
+def create_run_output_paths(seed: int) -> dict[str, Path]:
+    """Create a unique timestamp-and-seed directory and return its file paths."""
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    attempt = 1
+
+    while True:
+        directory_timestamp = (
+            timestamp if attempt == 1 else f"{timestamp}_run_{attempt}"
+        )
+        paths = output_paths(seed, run_timestamp=directory_timestamp)
+        try:
+            paths["v0"].parent.mkdir(parents=True, exist_ok=False)
+        except FileExistsError:
+            attempt += 1
+            continue
+        return paths
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -92,11 +115,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     seed = arguments.seed
-    paths = output_paths(seed)
+    paths = create_run_output_paths(seed)
+    output_directory = paths["v0"].parent
 
     print("Explainable Walking Bass Generator")
     print(f"Progression: {format_progression(progression)}")
     print(f"Seed: {seed}")
+    print(f"Output directory: {output_directory}")
 
     for bar_number, chord in enumerate(progression, start=1):
         print(f"\nBar {bar_number}: {chord.symbol}")
