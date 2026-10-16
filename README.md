@@ -141,3 +141,38 @@ python -m unittest discover -s tests -v
 
 The project is intentionally limited in scope so the transition probabilities,
 musical constraints, outputs, and known limitations remain inspectable.
+
+## Web interface
+
+From the project directory, start the local server:
+
+```bash
+python web_app.py
+```
+
+Open [http://localhost:8765](http://localhost:8765) in your browser.
+
+- Enter a progression or select a built-in example. The default is
+  `Dm7 | G7 | Cmaj7`.
+- Choose **Rule-guided role & octave sampling** (V2.1, the default) or
+  **Random chord tones** (V0). V1 and V2.0 remain available through the
+  command-line demo and comparison scripts.
+- Set the tempo between 40 and 240 BPM. The default is 120 BPM.
+- Use the default seed `42` for reproducible output, or clear the field to
+  generate a new seed. The actual seed appears with the result.
+- Click **Generate bass line**, then **Play**. Use **Pause** and **Resume**
+  to control playback.
+- Select a note to inspect its details. Rule-guided results also show
+  selection factors and candidate weights for the role and octave stages.
+  Expand **View raw data** to inspect the original record.
+- Click **Download MIDI** to save the generated phrase. Playback and MIDI
+  use the tempo captured at generation time; regenerate after changing BPM.
+
+Browser playback uses local Upright Bass MP3 samples in
+`assets/upright-bass/`, with no external runtime requests. Sample credits
+and licenses are included in that folder. Downloaded MIDI files contain
+note events and an instrument program, not the browser's sampled audio;
+external players supply their own sounds.
+
+Restart `web_app.py` after server changes and refresh the browser after
+interface changes.

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Walking Bass Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111714;color:#e9eee6;font:16px system-ui}main{max-width:1120px;margin:auto;padding:40px 24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #344237;padding-bottom:24px}.badge{color:#bce88b;font-size:12px;letter-spacing:2px}h1{font-size:clamp(36px,6vw,64px);font-weight:500;margin:30px 0 12px}p{color:#a7b5a8;line-height:1.8}.layout{display:grid;grid-template-columns:310px 1fr;gap:24px;margin-top:36px}section{background:#1b241e;border:1px solid #344237;border-radius:18px;padding:24px}label{display:block;color:#b4c2b5;font-size:13px;margin:20px 0 9px}textarea,input,select,button{font:inherit;border-radius:9px;padding:12px}textarea,input,select{width:100%;background:#111714;color:#ecf2e8;border:1px solid #495d4c}textarea{resize:vertical;min-height:100px}button{cursor:pointer;border:1px solid #52644e;background:#263729;color:#e9eee6}button.primary{background:#c4ed96;color:#172011;width:100%;margin-top:24px;font-weight:650}button:disabled{opacity:.45;cursor:default}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar h2{margin-right:auto;font-size:20px}.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}.bar{padding:16px;background:#111714;border-radius:12px}.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:16px}.beat{padding:12px 2px;font-size:14px}.beat.active{background:#c4ed96;color:#172011}small{display:block;font-size:10px;opacity:.65;margin-top:6px}pre{white-space:pre-wrap;max-height:300px;overflow:auto;color:#baceaa;font-size:12px}#status{min-height:26px;color:#c4ed96}h3{font-size:14px;color:#b4c2b5} @media(max-width:740px){.layout{grid-template-columns:1fr}main{padding:24px 16px}}
+.explain-card{border-top:1px solid #344237;padding:18px 0}.explain-card h4{margin:0 0 12px;font-size:16px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.facts dt{font-size:12px;color:#a7b5a8}.facts dd{margin:5px 0;font-size:15px}.explain-card p{font-size:13px}.candidate-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th,td{text-align:left;padding:9px;border-bottom:1px solid #344237}th{color:#a7b5a8;font-weight:500}tr.chosen{background:#2e4028;color:#c4ed96}summary{cursor:pointer;color:#bce88b;padding:12px 0}.factor{font-size:13px;margin:8px 0;color:#baceaa}.picked{outline:2px solid #c4ed96}caption{text-align:left;color:#b4c2b5;padding:8px 0}</style><main><h1>Walking Bass Generator</h1><p>Enter chords to generate and play a walking bass line.</p><div class="layout"><section><h2>Create a phrase</h2><label for="progression">Chord progression · One chord per bar</label><textarea id="progression">Dm7 | G7 | Cmaj7</textarea><div class="toolbar" style="margin-top:12px"><button type="button" data-chords="Dm7 | G7 | Cmaj7">ii–V–I</button><button type="button" data-chords="Am7 | D7 | Gmaj7">G major ii–V–I</button><button type="button" data-chords="Cm7 | F7 | Bbmaj7">B-flat major</button></div><label for="version">Generation algorithm</label><select id="version"><option value="v21">Rule-guided role &amp; octave sampling</option><option value="v0">Random chord tones</option></select><label for="seed">Random seed</label><input id="seed" type="number" value="42" placeholder="Leave blank for a new seed" step="1"><label for="tempo">Tempo · BPM</label><input id="tempo" type="number" min="40" max="240" value="120"><button class="primary" id="generate">Generate bass line ↗</button><p>Supports m7, 7, and maj7. Use the same progression, algorithm, and seed to reproduce a phrase.</p></section><section><div class="toolbar"><h2>Phrase workspace</h2><button id="play" disabled>▶ Play</button><button id="stop" disabled>Pause</button><button id="download" disabled>Download MIDI</button></div><p id="status" role="status" aria-live="polite">Generate your first bass line when you are ready.</p><div id="bars" class="bars"></div><p>Sound: Upright Bass · FluidR3_GM / <a href="https://github.com/gleitz/midi-js-soundfonts" style="color:inherit">MIDI.js Soundfonts</a> · <a href="/assets/upright-bass/CC-BY-3.0.txt" style="color:inherit">CC BY 3.0</a></p><h3>Beat-by-beat explanation</h3><p>Select a note to inspect its generation trace. Playback uses Upright Bass samples.</p><div id="explanation">Select a note to inspect its generation trace.</div></section></div></main>
+<script src="/explanation.js"></script>
+<script>
+const $=id=>document.getElementById(id);let result=null,context=null,voices=[],timers=[],playEnd=0;function stop(){if(context?.state==='suspended')context.resume();$('stop').textContent='Pause';voices.forEach(v=>{try{v.stop()}catch{}});voices=[];timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));$('play').disabled=!result;$('stop').disabled=true}
+$('generate').onclick=async()=>{stop();$('generate').disabled=true;$('status').textContent='Generating…';try{const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({progression:$('progression').value,version:$('version').value,seed:$('seed').value,bpm:$('tempo').value})});const data=await response.json();if(!response.ok)throw Error(data.error);result=data;$('bars').replaceChildren();data.notes.forEach((note,i)=>{if(i%4===0){const bar=document.createElement('div');bar.className='bar';const title=document.createElement('strong');title.textContent=note.bar_number+' / '+note.chord_symbol;bar.append(title);const beats=document.createElement('div');beats.className='beats';bar.append(beats);$('bars').append(bar)}const button=document.createElement('button');button.className='beat';button.id='note'+i;button.textContent=note.name;const caption=document.createElement('small');caption.textContent='Beat '+note.beat;button.append(caption);button.onclick=()=>{renderExplanation(note,data.trace[i],data,i)};$('bars').lastChild.lastChild.append(button)});$('status').textContent=data.notes.length/4+' bars · '+data.notes.length+' notes · Seed '+data.seed;$('explanation').textContent='Select a note to inspect its generation trace.';$('play').disabled=false;$('download').disabled=false}catch(e){$('status').textContent='Generation failed: '+e.message}finally{$('generate').disabled=false}};
+const buffers=new Map();let playbackStart=0,playbackBeat=0,playbackToken=0;
+async function loadSamples(notes){
+ const pitches=[...new Set(notes.map(n=>n.midi_note))];
+ await Promise.all(pitches.map(async pitch=>{
+  if(buffers.has(pitch))return;
+  const response=await fetch('/assets/upright-bass/'+pitch+'.mp3');
+  if(!response.ok)throw Error('Could not load Upright Bass sample '+pitch);
+  buffers.set(pitch,await context.decodeAudioData(await response.arrayBuffer()));
+ }));
+}
+$('play').onclick=async()=>{
+ stop();const token=++playbackToken;const phrase=result;
+ $('play').disabled=true;$('generate').disabled=true;
+ try{
+  context??=new AudioContext();await context.resume();
+  $('status').textContent='Loading Upright Bass samples...';
+  await loadSamples(phrase.notes);
+  if(token!==playbackToken)return;
+  playbackBeat=60/phrase.bpm;playbackStart=context.currentTime+.08;
+  playEnd=playbackStart+phrase.notes.length*playbackBeat;
+  phrase.notes.forEach((note,i)=>{
+   const source=context.createBufferSource(),gain=context.createGain();
+   source.buffer=buffers.get(note.midi_note);
+   const t=playbackStart+i*playbackBeat,duration=note.duration_beats*playbackBeat;
+   gain.gain.setValueAtTime(.8,t);
+   gain.gain.setValueAtTime(.8,t+Math.max(0,duration-.06));
+   gain.gain.linearRampToValueAtTime(0,t+duration);
+   source.connect(gain).connect(context.destination);
+   source.onended=()=>{source.disconnect();gain.disconnect()};
+   source.start(t);source.stop(t+duration);voices.push(source);
+  });
+  $('stop').disabled=false;
+  $('status').textContent=phrase.notes.length/4+' bars · '+phrase.notes.length+' notes · Seed '+phrase.seed+' · Upright Bass';
+ }catch(e){stop();$('status').textContent='Playback failed: '+e.message}
+ finally{$('generate').disabled=false;if($('stop').disabled)$('play').disabled=!result}
+};
+setInterval(()=>{
+ if(!context||context.state!=='running'||$('stop').disabled)return;
+ if(context.currentTime>=playEnd){stop();return}
+ const index=Math.floor((context.currentTime-playbackStart)/playbackBeat);
+ document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));
+ document.getElementById('note'+index)?.classList.add('active');
+},40);
+$('stop').onclick=async()=>{
+ if(context.state==='running'){await context.suspend();$('stop').textContent='Resume'}
+ else{await context.resume();$('stop').textContent='Pause'}
+};
+$('download').onclick=()=>{const bytes=Uint8Array.from(atob(result.midi),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:'audio/midi'}));const a=document.createElement('a');a.href=url;a.download='walking-bass-'+result.version+'-seed-'+result.seed+'.mid';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};document.querySelectorAll('[data-chords]').forEach(b=>b.onclick=()=>{$('progression').value=b.dataset.chords});
+</script></html>
